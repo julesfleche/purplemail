@@ -1,0 +1,2323 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Purple Mail — Design System v1.0</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+  /* =============================================
+     DESIGN TOKENS — PURPLE MAIL v1.0
+  ============================================= */
+  :root {
+    /* Couleur principale */
+    --pm-100: #F8F4FF;
+    --pm-200: #E4D8FD;
+    --pm-300: #C9B1FB;
+    --pm-400: #9A69F9;
+    --pm-500: #5F14F5;
+    --pm-600: #37089B;
+    --pm-700: #25095F;
+    --pm-800: #0E0227;
+
+    /* Couleurs secondaires */
+    --blue-400: #88A1FF;
+    --blue-200: #D5DEFF;
+    --green-400: #4CDFB6;
+    --green-200: #CFFBEF;
+    --sky-400: #76D4FF;
+    --sky-200: #C3ECFF;
+    --orange-400: #FFA185;
+    --orange-200: #FDE3DB;
+
+    /* UI */
+    --white: #FFFFFF;
+    --off-white: #FAFAFA;
+    --grey-100: #F5F5F7;
+    --grey-200: #E8E8EC;
+    --grey-400: #9898A6;
+    --grey-600: #4A4A5A;
+    --navy: #0E0227;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, #C9B1FB 0%, #5F14F5 100%);
+    --gradient-soft: linear-gradient(135deg, #E4D8FD 0%, #9A69F9 100%);
+    --gradient-hero: linear-gradient(135deg, #F8F4FF 0%, #E4D8FD 50%, #C9B1FB 100%);
+    --gradient-text: linear-gradient(135deg, #C9B1FB 0%, #5F14F5 100%);
+
+    /* Typography */
+    --font: 'Figtree', sans-serif;
+
+    /* Spacing */
+    --sp-xs: 4px;
+    --sp-sm: 8px;
+    --sp-md: 16px;
+    --sp-lg: 24px;
+    --sp-xl: 40px;
+    --sp-2xl: 64px;
+    --sp-3xl: 96px;
+
+    /* Radius */
+    --r-sm: 8px;
+    --r-md: 12px;
+    --r-lg: 20px;
+    --r-xl: 32px;
+    --r-full: 999px;
+  }
+
+  /* =============================================
+     RESET & BASE
+  ============================================= */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    background: var(--white);
+    color: var(--navy);
+    line-height: 1.6;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    line-height: 1.15;
+    padding-bottom: 0.15em;
+    padding-top: 0.05em;
+    overflow: visible;
+  }
+
+  em, .accent-em {
+    padding-right: 0.12em;
+    padding-left: 0.02em;
+    display: inline-block;
+    line-height: inherit;
+    font-style: italic;
+  }
+
+  a { text-decoration: none; color: inherit; }
+  ul { list-style: none; }
+
+  /* =============================================
+     NAVIGATION STICKY
+  ============================================= */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--grey-200);
+    padding: 0 var(--sp-xl);
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-logo svg { width: 28px; height: 28px; }
+
+  .nav-name {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.02em;
+  }
+
+  .nav-meta {
+    font-size: 12px;
+    color: var(--grey-400);
+    font-weight: 400;
+  }
+
+  .nav-badge {
+    background: var(--pm-100);
+    color: var(--pm-500);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: var(--r-full);
+    letter-spacing: 0.02em;
+  }
+
+  /* =============================================
+     HERO
+  ============================================= */
+  .hero {
+    background: var(--gradient-hero);
+    padding: 80px var(--sp-xl) 72px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px;
+    right: -80px;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(154,105,249,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px;
+    left: -60px;
+    width: 360px;
+    height: 360px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(76,223,182,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--white);
+    border: 1px solid var(--pm-300);
+    color: var(--pm-500);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: var(--r-full);
+    margin-bottom: var(--sp-lg);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .hero-badge span { font-size: 14px; }
+
+  .hero h1 {
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 900;
+    letter-spacing: -0.035em;
+    color: var(--navy);
+    line-height: 1.05;
+    max-width: 720px;
+    margin-bottom: var(--sp-lg);
+  }
+
+  .hero h1 em {
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--grey-600);
+    max-width: 520px;
+    line-height: 1.65;
+    margin-bottom: var(--sp-xl);
+  }
+
+  .hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-sm);
+  }
+
+  .hero-pill {
+    background: var(--white);
+    border: 1px solid var(--grey-200);
+    color: var(--grey-600);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: var(--r-full);
+  }
+
+  /* =============================================
+     TABLE OF CONTENTS
+  ============================================= */
+  .toc {
+    background: var(--grey-100);
+    border-bottom: 1px solid var(--grey-200);
+    padding: var(--sp-lg) var(--sp-xl);
+    overflow-x: auto;
+  }
+
+  .toc-inner {
+    display: flex;
+    gap: var(--sp-md);
+    flex-wrap: nowrap;
+    min-width: max-content;
+  }
+
+  .toc a {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--grey-600);
+    padding: 6px 14px;
+    border-radius: var(--r-full);
+    border: 1px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .toc a:hover {
+    background: var(--white);
+    border-color: var(--grey-200);
+    color: var(--pm-500);
+  }
+
+  /* =============================================
+     SECTIONS LAYOUT
+  ============================================= */
+  .section {
+    padding: var(--sp-3xl) var(--sp-xl);
+    border-bottom: 1px solid var(--grey-200);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-full {
+    padding: var(--sp-3xl) var(--sp-xl);
+    border-bottom: 1px solid var(--grey-200);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sp-lg);
+    margin-bottom: var(--sp-2xl);
+  }
+
+  .section-num {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--pm-400);
+    background: var(--pm-100);
+    padding: 4px 12px;
+    border-radius: var(--r-full);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    margin-top: 6px;
+  }
+
+  .section-title-block h2 {
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+
+  .section-title-block p {
+    font-size: 15px;
+    color: var(--grey-600);
+    max-width: 560px;
+    line-height: 1.6;
+  }
+
+  /* =============================================
+     01 FOUNDATIONS
+  ============================================= */
+  .foundations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--sp-lg);
+  }
+
+  .foundation-card {
+    background: var(--grey-100);
+    border: 1px solid var(--grey-200);
+    border-radius: var(--r-lg);
+    padding: var(--sp-xl);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .foundation-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(154,105,249,0.1);
+  }
+
+  .foundation-icon {
+    font-size: 28px;
+    margin-bottom: var(--sp-md);
+    display: block;
+  }
+
+  .foundation-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+
+  .foundation-card p {
+    font-size: 14px;
+    color: var(--grey-600);
+    line-height: 1.6;
+  }
+
+  /* =============================================
+     02 COULEURS
+  ============================================= */
+  .color-section-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--grey-400);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: var(--sp-md);
+    margin-top: var(--sp-xl);
+  }
+
+  .color-scale {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    margin-bottom: var(--sp-lg);
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+  }
+
+  @media (max-width: 900px) {
+    .color-scale { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  .color-swatch {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 10px;
+    position: relative;
+    min-height: 80px;
+  }
+
+  .color-swatch-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    line-height: 1.3;
+    opacity: 0.75;
+  }
+
+  .color-swatch-hex {
+    font-size: 11px;
+    font-weight: 600;
+    opacity: 0.6;
+    font-family: 'Courier New', monospace;
+  }
+
+  .swatch-light .color-swatch-label,
+  .swatch-light .color-swatch-hex { color: var(--navy); }
+
+  .swatch-dark .color-swatch-label,
+  .swatch-dark .color-swatch-hex { color: white; }
+
+  .secondaries-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--sp-md);
+  }
+
+  @media (max-width: 900px) {
+    .secondaries-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .secondary-pair {
+    border-radius: var(--r-md);
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  .secondary-swatch {
+    height: 72px;
+    display: flex;
+    align-items: flex-end;
+    padding: 10px;
+  }
+
+  .secondary-swatch-label {
+    font-size: 11px;
+    font-weight: 700;
+    opacity: 0.7;
+  }
+
+  .gradient-rule {
+    background: var(--pm-100);
+    border: 1px solid var(--pm-200);
+    border-radius: var(--r-md);
+    padding: var(--sp-lg) var(--sp-xl);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--sp-lg);
+    align-items: center;
+    margin-top: var(--sp-xl);
+  }
+
+  .gradient-rule p {
+    font-size: 14px;
+    color: var(--pm-700);
+    line-height: 1.6;
+  }
+
+  .gradient-rule strong { color: var(--pm-600); }
+
+  .gradient-examples {
+    display: flex;
+    gap: 8px;
+  }
+
+  .gradient-blob {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+  }
+
+  /* =============================================
+     03 TYPOGRAPHIE
+  ============================================= */
+  .typo-showcase {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid var(--grey-200);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+  }
+
+  .typo-row {
+    padding: var(--sp-xl) var(--sp-xl);
+    border-bottom: 1px solid var(--grey-200);
+    display: grid;
+    grid-template-columns: 140px 1fr auto;
+    gap: var(--sp-xl);
+    align-items: center;
+  }
+
+  .typo-row:last-child { border-bottom: none; }
+
+  .typo-meta {
+    font-size: 12px;
+    color: var(--grey-400);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .typo-meta strong {
+    display: block;
+    font-size: 13px;
+    color: var(--grey-600);
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+
+  .typo-spec {
+    text-align: right;
+    font-size: 11px;
+    color: var(--grey-400);
+    font-family: 'Courier New', monospace;
+    line-height: 1.8;
+    white-space: nowrap;
+  }
+
+  .typo-h1-sample {
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 900;
+    letter-spacing: -0.035em;
+    color: var(--navy);
+    line-height: 1.05;
+  }
+
+  .typo-h2-sample {
+    font-size: clamp(24px, 3vw, 40px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--navy);
+    line-height: 1.15;
+  }
+
+  .typo-h3-sample {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--navy);
+    line-height: 1.2;
+  }
+
+  .typo-body-lg-sample {
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--grey-600);
+    line-height: 1.65;
+  }
+
+  .typo-body-sample {
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--grey-600);
+    line-height: 1.6;
+  }
+
+  .typo-label-sample {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--pm-400);
+  }
+
+  .typo-caption-sample {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--grey-400);
+    letter-spacing: -0.005em;
+  }
+
+  /* =============================================
+     04 SPACING & RADIUS
+  ============================================= */
+  .spacing-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: var(--sp-lg);
+    margin-bottom: var(--sp-2xl);
+  }
+
+  @media (max-width: 900px) {
+    .spacing-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .spacing-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-sm);
+  }
+
+  .spacing-bar {
+    background: var(--gradient-primary);
+    width: 100%;
+    border-radius: 4px;
+  }
+
+  .spacing-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .spacing-value {
+    font-size: 11px;
+    color: var(--grey-400);
+    font-family: 'Courier New', monospace;
+  }
+
+  .radius-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--sp-lg);
+  }
+
+  @media (max-width: 900px) {
+    .radius-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .radius-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-md);
+  }
+
+  .radius-box {
+    width: 80px;
+    height: 80px;
+    background: var(--pm-200);
+    border: 2px solid var(--pm-300);
+  }
+
+  .radius-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--navy);
+    text-align: center;
+  }
+
+  .radius-value {
+    font-size: 11px;
+    color: var(--grey-400);
+    font-family: 'Courier New', monospace;
+    text-align: center;
+  }
+
+  /* =============================================
+     05 LOGO
+  ============================================= */
+  .logo-variants-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--sp-lg);
+    margin-bottom: var(--sp-lg);
+  }
+
+  @media (max-width: 900px) {
+    .logo-variants-grid { grid-template-columns: 1fr; }
+  }
+
+  .logo-variant-card {
+    border: 1px solid var(--grey-200);
+    border-radius: var(--r-lg);
+    padding: var(--sp-xl);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 160px;
+    gap: var(--sp-md);
+    position: relative;
+  }
+
+  .logo-variant-card.dark-bg { background: var(--navy); }
+  .logo-variant-card.purple-bg { background: var(--pm-400); }
+  .logo-variant-card.gradient-bg { background: var(--gradient-primary); }
+  .logo-variant-card.light-bg { background: var(--pm-100); }
+
+  .logo-variant-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--grey-400);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    position: absolute;
+    top: 12px;
+    left: 16px;
+  }
+
+  .logo-dark .logo-variant-label { color: rgba(255,255,255,0.4); }
+
+  .logo-sizes {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-lg);
+    flex-wrap: wrap;
+    padding: var(--sp-xl);
+    background: var(--grey-100);
+    border-radius: var(--r-lg);
+    margin-bottom: var(--sp-lg);
+    border: 1px solid var(--grey-200);
+  }
+
+  .logo-size-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .logo-size-label {
+    font-size: 11px;
+    color: var(--grey-400);
+    font-weight: 600;
+  }
+
+  .logo-donts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--sp-md);
+  }
+
+  @media (max-width: 900px) {
+    .logo-donts { grid-template-columns: 1fr 1fr; }
+  }
+
+  .dont-card {
+    border: 1.5px solid #FFCDD2;
+    border-radius: var(--r-md);
+    padding: var(--sp-lg);
+    background: #FFF5F5;
+    position: relative;
+  }
+
+  .dont-badge {
+    position: absolute;
+    top: -10px;
+    left: 12px;
+    background: #FF5252;
+    color: white;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 10px;
+    border-radius: var(--r-full);
+    letter-spacing: 0.04em;
+  }
+
+  .dont-card p {
+    font-size: 12px;
+    color: #B71C1C;
+    margin-top: var(--sp-sm);
+    line-height: 1.4;
+  }
+
+  .dont-demo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--sp-lg) 0;
+    min-height: 60px;
+  }
+
+  /* =============================================
+     06 BOUTONS
+  ============================================= */
+  .buttons-showcase {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-lg);
+    align-items: flex-start;
+    padding: var(--sp-xl);
+    background: var(--grey-100);
+    border-radius: var(--r-lg);
+    border: 1px solid var(--grey-200);
+    margin-bottom: var(--sp-xl);
+  }
+
+  .btn-demo-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-md);
+    align-items: flex-start;
+  }
+
+  .btn-demo-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--grey-400);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* BOUTONS LIGHT BG */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font);
+    font-weight: 700;
+    border-radius: var(--r-full);
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+    text-decoration: none;
+    font-size: 15px;
+    padding: 12px 24px;
+  }
+
+  .btn-primary {
+    background: var(--gradient-primary);
+    color: white;
+    box-shadow: 0 4px 16px rgba(95,20,245,0.25);
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 6px 24px rgba(95,20,245,0.4);
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--pm-500);
+    border: 2px solid var(--pm-300);
+  }
+
+  .btn-ghost:hover {
+    background: var(--pm-100);
+    border-color: var(--pm-400);
+  }
+
+  .btn-secondary {
+    background: var(--pm-100);
+    color: var(--pm-600);
+    border: 1px solid var(--pm-200);
+  }
+
+  .btn-secondary:hover {
+    background: var(--pm-200);
+  }
+
+  .btn-dark {
+    background: var(--navy);
+    color: white;
+  }
+
+  .btn-dark:hover {
+    background: var(--pm-700);
+  }
+
+  .btn-sm {
+    font-size: 13px;
+    padding: 8px 18px;
+  }
+
+  .btn-lg {
+    font-size: 17px;
+    padding: 16px 32px;
+  }
+
+  .btn-icon {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  .btn-arrow::after {
+    content: '→';
+    transition: transform 0.2s;
+  }
+
+  .btn-arrow:hover::after { transform: translateX(4px); }
+
+  /* =============================================
+     07 PILLS & BADGES
+  ============================================= */
+  .pills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-md);
+    padding: var(--sp-xl);
+    background: var(--grey-100);
+    border-radius: var(--r-lg);
+    border: 1px solid var(--grey-200);
+    margin-bottom: var(--sp-xl);
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: var(--r-full);
+    border: none;
+  }
+
+  .pill-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+
+  .pill-purple { background: var(--pm-100); color: var(--pm-600); }
+  .pill-purple .pill-dot { background: var(--pm-500); }
+
+  .pill-blue { background: var(--blue-200); color: #2444c0; }
+  .pill-blue .pill-dot { background: var(--blue-400); }
+
+  .pill-green { background: var(--green-200); color: #0f6b52; }
+  .pill-green .pill-dot { background: var(--green-400); }
+
+  .pill-sky { background: var(--sky-200); color: #0a5a8a; }
+  .pill-sky .pill-dot { background: var(--sky-400); }
+
+  .pill-orange { background: var(--orange-200); color: #8B3A1F; }
+  .pill-orange .pill-dot { background: var(--orange-400); }
+
+  .pill-navy { background: var(--pm-800); color: var(--pm-300); }
+  .pill-navy .pill-dot { background: var(--pm-400); }
+
+  .badges-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-md);
+    padding: var(--sp-xl);
+    background: var(--grey-100);
+    border-radius: var(--r-lg);
+    border: 1px solid var(--grey-200);
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font);
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .badge-new { background: var(--pm-500); color: white; }
+  .badge-pro { background: var(--gradient-primary); color: white; }
+  .badge-beta { background: var(--navy); color: var(--pm-300); }
+  .badge-free { background: var(--green-200); color: #0f6b52; }
+  .badge-soon { background: var(--grey-200); color: var(--grey-600); }
+
+  /* =============================================
+     08 CARDS
+  ============================================= */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--sp-lg);
+    margin-bottom: var(--sp-xl);
+  }
+
+  .card {
+    border-radius: var(--r-xl);
+    padding: var(--sp-xl);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(154,105,249,0.15);
+  }
+
+  .card-white {
+    background: var(--white);
+    border: 1px solid var(--grey-200);
+  }
+
+  .card-elevated {
+    background: var(--white);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+
+  .card-purple {
+    background: var(--pm-100);
+    border: 1px solid var(--pm-200);
+  }
+
+  .card-gradient {
+    background: var(--gradient-primary);
+    color: white;
+  }
+
+  .card-dark {
+    background: var(--navy);
+    color: white;
+  }
+
+  .card-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--pm-400);
+    margin-bottom: var(--sp-md);
+  }
+
+  .card-dark .card-tag,
+  .card-gradient .card-tag { color: rgba(255,255,255,0.6); }
+
+  .card h3 {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    margin-bottom: var(--sp-sm);
+    color: var(--navy);
+  }
+
+  .card-dark h3,
+  .card-gradient h3 { color: white; }
+
+  .card p {
+    font-size: 14px;
+    color: var(--grey-600);
+    line-height: 1.6;
+    margin-bottom: var(--sp-lg);
+  }
+
+  .card-dark p { color: rgba(255,255,255,0.65); }
+  .card-gradient p { color: rgba(255,255,255,0.8); }
+
+  .card-stat {
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    color: var(--pm-500);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .card-dark .card-stat { color: var(--pm-300); }
+  .card-gradient .card-stat { color: white; }
+
+  .card-stat-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--grey-400);
+  }
+
+  .card-dark .card-stat-label { color: rgba(255,255,255,0.5); }
+  .card-gradient .card-stat-label { color: rgba(255,255,255,0.7); }
+
+  /* =============================================
+     09 SECTIONS LIGHT
+  ============================================= */
+  .bg-variants {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--sp-md);
+    margin-bottom: var(--sp-2xl);
+  }
+
+  @media (max-width: 900px) {
+    .bg-variants { grid-template-columns: 1fr; }
+  }
+
+  .bg-variant-demo {
+    padding: var(--sp-xl);
+    border-radius: var(--r-lg);
+    border: 1px solid var(--grey-200);
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .bg-variant-demo.bg-white { background: var(--white); }
+  .bg-variant-demo.bg-off-white { background: var(--off-white); }
+  .bg-variant-demo.bg-grey { background: var(--grey-100); }
+  .bg-variant-demo.bg-purple-light { background: var(--pm-100); }
+  .bg-variant-demo.bg-gradient-hero { background: var(--gradient-hero); }
+
+  .bg-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--grey-400);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .bg-hex {
+    font-size: 12px;
+    font-family: 'Courier New', monospace;
+    color: var(--grey-400);
+  }
+
+  /* =============================================
+     10 PICTOGRAMMES
+  ============================================= */
+  .pictos-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: var(--sp-lg);
+  }
+
+  @media (max-width: 900px) {
+    .pictos-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .picto-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-sm);
+    padding: var(--sp-lg);
+    background: var(--grey-100);
+    border: 1px solid var(--grey-200);
+    border-radius: var(--r-lg);
+    text-align: center;
+    transition: all 0.2s;
+    cursor: default;
+  }
+
+  .picto-item:hover {
+    background: var(--pm-100);
+    border-color: var(--pm-200);
+  }
+
+  .picto-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--pm-100);
+    border-radius: var(--r-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    transition: background 0.2s;
+  }
+
+  .picto-icon svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .picto-item:hover .picto-icon { background: var(--pm-200); }
+
+  .picto-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--grey-600);
+    line-height: 1.3;
+  }
+
+  .picto-rule {
+    background: var(--pm-100);
+    border: 1px solid var(--pm-200);
+    border-radius: var(--r-md);
+    padding: var(--sp-lg) var(--sp-xl);
+    margin-top: var(--sp-xl);
+    font-size: 14px;
+    color: var(--pm-700);
+    line-height: 1.6;
+  }
+
+  /* =============================================
+     11 MOTION
+  ============================================= */
+  .motion-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--sp-md);
+  }
+
+  @media (max-width: 900px) {
+    .motion-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .motion-card {
+    background: var(--grey-100);
+    border: 1px solid var(--grey-200);
+    border-radius: var(--r-lg);
+    padding: var(--sp-xl);
+  }
+
+  .motion-card h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+
+  .motion-value {
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    color: var(--pm-500);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .motion-card p {
+    font-size: 13px;
+    color: var(--grey-600);
+    line-height: 1.5;
+  }
+
+  /* =============================================
+     12 COPY & TONE
+  ============================================= */
+  .copy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-lg);
+    margin-bottom: var(--sp-2xl);
+  }
+
+  @media (max-width: 900px) {
+    .copy-grid { grid-template-columns: 1fr; }
+  }
+
+  .copy-col-header {
+    font-size: 13px;
+    font-weight: 800;
+    padding: var(--sp-md) var(--sp-lg);
+    border-radius: var(--r-md) var(--r-md) 0 0;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .copy-col-do .copy-col-header { background: var(--green-200); color: #0f6b52; }
+  .copy-col-dont .copy-col-header { background: #FFEBEE; color: #B71C1C; }
+
+  .copy-item {
+    padding: var(--sp-md) var(--sp-lg);
+    border-left: 1px solid var(--grey-200);
+    border-right: 1px solid var(--grey-200);
+    border-bottom: 1px solid var(--grey-200);
+    font-size: 14px;
+    color: var(--grey-600);
+    line-height: 1.5;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .copy-item:last-child {
+    border-radius: 0 0 var(--r-md) var(--r-md);
+  }
+
+  .copy-icon { font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+
+  .cta-examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-md);
+    padding: var(--sp-xl);
+    background: var(--grey-100);
+    border-radius: var(--r-lg);
+    border: 1px solid var(--grey-200);
+  }
+
+  /* =============================================
+     FOOTER
+  ============================================= */
+  .footer {
+    background: var(--navy);
+    color: white;
+    padding: var(--sp-2xl) var(--sp-xl);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--sp-lg);
+  }
+
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .footer-brand-text h3 {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: white;
+  }
+
+  .footer-brand-text p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    font-weight: 400;
+    margin-top: 2px;
+  }
+
+  .footer-meta {
+    text-align: right;
+  }
+
+  .footer-meta p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    line-height: 1.8;
+  }
+
+  .footer-meta a {
+    color: var(--pm-300);
+    text-decoration: underline;
+    font-weight: 600;
+  }
+
+  /* =============================================
+     RESPONSIVE
+  ============================================= */
+  @media (max-width: 900px) {
+    :root {
+      --sp-xl: 24px;
+      --sp-2xl: 40px;
+      --sp-3xl: 64px;
+    }
+
+    .nav { padding: 0 var(--sp-lg); }
+    .hero { padding: 48px var(--sp-lg) 48px; }
+    .toc { padding: var(--sp-md) var(--sp-lg); }
+    .section { padding: var(--sp-2xl) var(--sp-lg); }
+
+    .typo-row {
+      grid-template-columns: 1fr;
+      gap: var(--sp-sm);
+    }
+
+    .typo-spec { text-align: left; }
+    .copy-grid { grid-template-columns: 1fr; }
+    .footer { flex-direction: column; text-align: center; }
+    .footer-meta { text-align: center; }
+    .motion-grid { grid-template-columns: 1fr; }
+    .logo-donts { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGATION
+============================================================ -->
+<nav class="nav">
+  <div class="nav-brand">
+    <div class="nav-logo"><svg style="width:28px;height:28px;display:block" id="b" data-name="Calque 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 157.477 200">
+  <path d="M139.555,30.832L83.334,3.269c-8.89-4.359-19.297-4.359-28.187,0L17.922,25.683C2.876,35.313,0,38.958,0,54.429v136.101c0,8.799,10.969,12.823,16.659,6.111l27.459-32.395,30.024,14.72c8.89,4.359,19.297,4.359,28.187,0l37.226-22.414c10.969-5.378,17.922-16.53,17.922-28.746V59.578c0-12.217-6.952-23.369-17.922-28.746ZM88.236,148.044c0,7.475-7.837,12.36-14.548,9.07l-41.852-20.519c-5.984-2.934-9.777-9.017-9.777-15.681v-60.718c0-6.879,7.213-11.376,13.39-8.348l43.924,21.535c5.425,2.66,8.863,8.175,8.863,14.217v60.445Z" fill="#9A69F9"/>
+</svg></div>
+    <div>
+      <div class="nav-name">Purple Mail</div>
+      <div class="nav-meta">Design System v1.0</div>
+    </div>
+  </div>
+  <div class="nav-badge">Avril 2025</div>
+</nav>
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section class="hero">
+  <div class="hero-badge"><span>✦</span> Design System</div>
+  <h1>L'identité visuelle<br><em>Purple Mail</em></h1>
+  <p class="hero-sub">Toutes les règles de design, tokens, composants et guidelines en un seul endroit. Pour l'équipe, les designers et les prestataires.</p>
+  <div class="hero-pills">
+    <span class="hero-pill">Figtree</span>
+    <span class="hero-pill">#9A69F9 Violet</span>
+    <span class="hero-pill">Light mode</span>
+    <span class="hero-pill">Email Marketing Agency</span>
+    <span class="hero-pill">Certifié Klaviyo</span>
+  </div>
+</section>
+
+<!-- ============================================================
+     TABLE DES MATIÈRES
+============================================================ -->
+<div class="toc">
+  <div class="toc-inner">
+    <a href="#foundations">01 Fondations</a>
+    <a href="#couleurs">02 Couleurs</a>
+    <a href="#typographie">03 Typographie</a>
+    <a href="#spacing">04 Spacing & Radius</a>
+    <a href="#logo">05 Logo</a>
+    <a href="#boutons">06 Boutons</a>
+    <a href="#pills">07 Pills & Badges</a>
+    <a href="#cards">08 Cards</a>
+    <a href="#backgrounds">09 Fonds</a>
+    <a href="#pictos">10 Pictogrammes</a>
+    <a href="#motion">11 Motion</a>
+    <a href="#copy">12 Copy & Ton</a>
+  </div>
+</div>
+
+<!-- ============================================================
+     01 FOUNDATIONS
+============================================================ -->
+<div id="foundations" class="section">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <div class="section-title-block">
+      <h2>Fondations</h2>
+      <p>Les 4 principes qui guident chaque décision de design chez Purple Mail.</p>
+    </div>
+  </div>
+  <div class="foundations-grid">
+    <div class="foundation-card">
+      <span class="foundation-icon">💜</span>
+      <h3>Violet signature</h3>
+      <p>Le violet #9A69F9 est l'identité Purple Mail. Il n'est jamais remplacé, altéré, ou substitué par une autre couleur principale. C'est la première chose que l'œil reconnaît.</p>
+    </div>
+    <div class="foundation-card">
+      <span class="foundation-icon">✨</span>
+      <h3>Premium & fiable</h3>
+      <p>Chaque élément doit inspirer confiance. Les arêtes arrondies, les espaces généreux et les contrastes forts positionnent la marque comme un partenaire sérieux et créatif.</p>
+    </div>
+    <div class="foundation-card">
+      <span class="foundation-icon">🎯</span>
+      <h3>Lisibilité avant tout</h3>
+      <p>Figtree est notre seule police. Les hiérarchies typographiques sont strictes. Aucun effet ne doit nuire à la lecture, même au détriment de l'esthétique.</p>
+    </div>
+    <div class="foundation-card">
+      <span class="foundation-icon">⚡</span>
+      <h3>Cohérence à l'échelle</h3>
+      <p>Un design system ne vaut que si tout le monde l'applique. Signature email, propale, bannière LinkedIn, template Klaviyo : même DA, partout, tout le temps.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     02 COULEURS
+============================================================ -->
+<div id="couleurs" class="section">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <div class="section-title-block">
+      <h2>Couleurs</h2>
+      <p>La palette principale et ses secondaires. Dégradés uniquement entre nuances 200 et 400.</p>
+    </div>
+  </div>
+
+  <div class="color-section-label">Palette principale — 8 nuances</div>
+  <div class="color-scale">
+    <div class="color-swatch swatch-light" style="background:#F8F4FF">
+      <span class="color-swatch-label">100</span>
+      <span class="color-swatch-hex">#F8F4FF</span>
+    </div>
+    <div class="color-swatch swatch-light" style="background:#E4D8FD">
+      <span class="color-swatch-label">200</span>
+      <span class="color-swatch-hex">#E4D8FD</span>
+    </div>
+    <div class="color-swatch swatch-light" style="background:#C9B1FB">
+      <span class="color-swatch-label">300</span>
+      <span class="color-swatch-hex">#C9B1FB</span>
+    </div>
+    <div class="color-swatch swatch-dark" style="background:#9A69F9">
+      <span class="color-swatch-label">400 ★</span>
+      <span class="color-swatch-hex">#9A69F9</span>
+    </div>
+    <div class="color-swatch swatch-dark" style="background:#5F14F5">
+      <span class="color-swatch-label">500</span>
+      <span class="color-swatch-hex">#5F14F5</span>
+    </div>
+    <div class="color-swatch swatch-dark" style="background:#37089B">
+      <span class="color-swatch-label">600</span>
+      <span class="color-swatch-hex">#37089B</span>
+    </div>
+    <div class="color-swatch swatch-dark" style="background:#25095F">
+      <span class="color-swatch-label">700</span>
+      <span class="color-swatch-hex">#25095F</span>
+    </div>
+    <div class="color-swatch swatch-dark" style="background:#0E0227">
+      <span class="color-swatch-label">800</span>
+      <span class="color-swatch-hex">#0E0227</span>
+    </div>
+  </div>
+
+  <div class="color-section-label">Couleurs secondaires</div>
+  <div class="secondaries-grid">
+    <div class="secondary-pair">
+      <div class="secondary-swatch" style="background:#88A1FF">
+        <span class="secondary-swatch-label" style="color:white">Bleu 400 · #88A1FF</span>
+      </div>
+      <div class="secondary-swatch" style="background:#D5DEFF">
+        <span class="secondary-swatch-label" style="color:#2444c0">Bleu 200 · #D5DEFF</span>
+      </div>
+    </div>
+    <div class="secondary-pair">
+      <div class="secondary-swatch" style="background:#4CDFB6">
+        <span class="secondary-swatch-label" style="color:white">Vert 400 · #4CDFB6</span>
+      </div>
+      <div class="secondary-swatch" style="background:#CFFBEF">
+        <span class="secondary-swatch-label" style="color:#0f6b52">Vert 200 · #CFFBEF</span>
+      </div>
+    </div>
+    <div class="secondary-pair">
+      <div class="secondary-swatch" style="background:#76D4FF">
+        <span class="secondary-swatch-label" style="color:white">Sky 400 · #76D4FF</span>
+      </div>
+      <div class="secondary-swatch" style="background:#C3ECFF">
+        <span class="secondary-swatch-label" style="color:#0a5a8a">Sky 200 · #C3ECFF</span>
+      </div>
+    </div>
+    <div class="secondary-pair">
+      <div class="secondary-swatch" style="background:#FFA185">
+        <span class="secondary-swatch-label" style="color:white">Orange 400 · #FFA185</span>
+      </div>
+      <div class="secondary-swatch" style="background:#FDE3DB">
+        <span class="secondary-swatch-label" style="color:#8B3A1F">Orange 200 · #FDE3DB</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="gradient-rule">
+    <div>
+      <p><strong>Règle dégradés :</strong> Les dégradés sont uniquement autorisés entre nuances 200 et/ou 400 (principal ou secondaires). Ne jamais mixer deux familles de couleurs secondaires dans un même dégradé. Réserver aux CTA, backgrounds hero et éléments forts.</p>
+      <p style="margin-top:8px"><strong>Règle superpositions :</strong> Les nuances principales se superposent librement entre elles. Pour les secondaires : seulement nuance + nuance de la même teinte.</p>
+    </div>
+    <div class="gradient-examples">
+      <div class="gradient-blob" style="background: linear-gradient(135deg, #C9B1FB, #5F14F5)"></div>
+      <div class="gradient-blob" style="background: linear-gradient(135deg, #D5DEFF, #88A1FF)"></div>
+      <div class="gradient-blob" style="background: linear-gradient(135deg, #CFFBEF, #4CDFB6)"></div>
+      <div class="gradient-blob" style="background: linear-gradient(135deg, #E4D8FD, #9A69F9)"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     03 TYPOGRAPHIE
+============================================================ -->
+<div id="typographie" class="section">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <div class="section-title-block">
+      <h2>Typographie</h2>
+      <p>Figtree uniquement. 3 archétypes d'usage. Interlettrage serré sur les titres, ouvert sur le corps de texte.</p>
+    </div>
+  </div>
+
+  <div class="typo-showcase">
+    <div class="typo-row">
+      <div class="typo-meta">
+        <strong>Grand titre</strong>
+        ExtraBold 900
+      </div>
+      <div class="typo-h1-sample">L'email qui <em style="background:var(--gradient-text);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">convertit</em></div>
+      <div class="typo-spec">
+        weight: 900<br>
+        tracking: -3.5%<br>
+        line-height: 1.05
+      </div>
+    </div>
+    <div class="typo-row">
+      <div class="typo-meta">
+        <strong>H2 / Titre courant</strong>
+        ExtraBold 800
+      </div>
+      <div class="typo-h2-sample">Stratégie email sur-mesure</div>
+      <div class="typo-spec">
+        weight: 800<br>
+        tracking: -3%<br>
+        line-height: 1.15
+      </div>
+    </div>
+    <div class="typo-row">
+      <div class="typo-meta">
+        <strong>H3 / Section</strong>
+        SemiBold 700
+      </div>
+      <div class="typo-h3-sample">Copywriting + Design réunis</div>
+      <div class="typo-spec">
+        weight: 700<br>
+        tracking: -2.5%<br>
+        line-height: 1.2
+      </div>
+    </div>
+    <div class="typo-row">
+      <div class="typo-meta">
+        <strong>Body Large</strong>
+        Regular 400
+      </div>
+      <div class="typo-body-lg-sample">Nous accompagnons les marques e-commerce ambitieuses avec des stratégies email pensées pour générer du chiffre d'affaires récurrent.</div>
+      <div class="typo-spec">
+        18px / 400<br>
+        tracking: -1%<br>
+        line-height: 1.65
+      </div>
+    </div>
+    <div class="typo-row">
+      <div class="typo-meta">
+        <strong>Body</strong>
+        Regular 400
+      </div>
+      <div class="typo-body-sample">Certifiés Klaviyo, nous combinons copywriting de précision et design performant pour transformer votre liste email en moteur de croissance.</div>
+      <div class="typo-spec">
+        16px / 400<br>
+        tracking: -1%<br>
+        line-height: 1.6
+      </div>
+    </div>
+    <div class="typo-row">
+      <div class="typo-meta">
+        <strong>Label / Tag</strong>
+        Bold 700 caps
+      </div>
+      <div class="typo-label-sample">✦ Email Marketing Agency</div>
+      <div class="typo-spec">
+        12px / 700<br>
+        tracking: +6%<br>
+        UPPERCASE
+      </div>
+    </div>
+    <div class="typo-row">
+      <div class="typo-meta">
+        <strong>Caption</strong>
+        Medium 500
+      </div>
+      <div class="typo-caption-sample">+200 marques accompagnées · Certifié Klaviyo · Paris, France</div>
+      <div class="typo-spec">
+        13px / 500<br>
+        tracking: -0.5%<br>
+        line-height: 1.5
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     04 SPACING & RADIUS
+============================================================ -->
+<div id="spacing" class="section">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <div class="section-title-block">
+      <h2>Spacing & Radius</h2>
+      <p>Échelle d'espacement 4px-based. 4 niveaux de border-radius pour une cohérence de forme sur tous les composants.</p>
+    </div>
+  </div>
+
+  <div class="color-section-label">Espacement</div>
+  <div class="spacing-grid">
+    <div class="spacing-item">
+      <div class="spacing-bar" style="height:4px"></div>
+      <div class="spacing-label">xs</div>
+      <div class="spacing-value">4px</div>
+    </div>
+    <div class="spacing-item">
+      <div class="spacing-bar" style="height:8px"></div>
+      <div class="spacing-label">sm</div>
+      <div class="spacing-value">8px</div>
+    </div>
+    <div class="spacing-item">
+      <div class="spacing-bar" style="height:16px"></div>
+      <div class="spacing-label">md</div>
+      <div class="spacing-value">16px</div>
+    </div>
+    <div class="spacing-item">
+      <div class="spacing-bar" style="height:24px"></div>
+      <div class="spacing-label">lg</div>
+      <div class="spacing-value">24px</div>
+    </div>
+    <div class="spacing-item">
+      <div class="spacing-bar" style="height:40px"></div>
+      <div class="spacing-label">xl</div>
+      <div class="spacing-value">40px</div>
+    </div>
+    <div class="spacing-item">
+      <div class="spacing-bar" style="height:64px"></div>
+      <div class="spacing-label">2xl</div>
+      <div class="spacing-value">64px</div>
+    </div>
+  </div>
+
+  <div class="color-section-label">Border Radius</div>
+  <div class="radius-grid">
+    <div class="radius-item">
+      <div class="radius-box" style="border-radius:8px"></div>
+      <div class="radius-label">Small</div>
+      <div class="radius-value">8px · --r-sm</div>
+    </div>
+    <div class="radius-item">
+      <div class="radius-box" style="border-radius:12px"></div>
+      <div class="radius-label">Medium</div>
+      <div class="radius-value">12px · --r-md</div>
+    </div>
+    <div class="radius-item">
+      <div class="radius-box" style="border-radius:20px"></div>
+      <div class="radius-label">Large</div>
+      <div class="radius-value">20px · --r-lg</div>
+    </div>
+    <div class="radius-item">
+      <div class="radius-box" style="border-radius:999px; width:100px; height:44px"></div>
+      <div class="radius-label">Full</div>
+      <div class="radius-value">999px · --r-full</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     05 LOGO
+============================================================ -->
+<div id="logo" class="section">
+  <div class="section-header">
+    <div class="section-num">05</div>
+    <div class="section-title-block">
+      <h2>Logo</h2>
+      <p>5 variantes officielles. Zone de protection = 0.5X. Zone de respiration = 1X. Toujours utiliser les fichiers SVG source, jamais recréer le logo.</p>
+    </div>
+  </div>
+
+  <!-- Variants grid -->
+  <div class="color-section-label">Variantes officielles</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-lg);margin-bottom:var(--sp-lg)">
+
+    <!-- V_A: Horizontal lockup - on light bg -->
+    <div class="logo-variant-card light-bg" style="grid-column:1/-1">
+      <span class="logo-variant-label">V_A · Lockup horizontal complet · Fond clair (utiliser version couleurs)</span>
+      <div style="background:var(--pm-400);padding:var(--sp-xl);border-radius:var(--r-md);width:100%">
+        <svg style="max-width:100%;height:auto;display:block" id="b" data-name="Calque 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 909.311 200">
+  <path d="M139.555,30.832L83.334,3.269c-8.89-4.359-19.297-4.359-28.187,0L17.922,25.683C2.876,35.313,0,38.958,0,54.429v136.101c0,8.799,10.969,12.823,16.659,6.111l27.459-32.395,30.024,14.72c8.89,4.359,19.297,4.359,28.187,0l37.226-22.414c10.969-5.378,17.922-16.53,17.922-28.746V59.578c0-12.217-6.952-23.369-17.922-28.746ZM88.236,148.044c0,7.475-7.837,12.36-14.548,9.07l-41.852-20.519c-5.984-2.934-9.777-9.017-9.777-15.681v-60.718c0-6.879,7.213-11.376,13.39-8.348l43.924,21.535c5.425,2.66,8.863,8.175,8.863,14.217v60.445Z" fill="#fff"/>
+  <g>
+    <path d="M283.131,57.828c3.13,4.977,4.695,10.955,4.695,17.933s-1.565,12.956-4.695,17.933c-3.13,4.977-7.363,8.775-12.7,11.392-5.336,2.617-11.237,3.925-17.702,3.925h-23.398v38.638h-19.704V42.664h43.102c6.465,0,12.366,1.283,17.702,3.849,5.337,2.566,9.57,6.337,12.7,11.315ZM262.889,86.536c3.284-2.566,4.926-6.157,4.926-10.775s-1.616-8.184-4.849-10.699c-3.233-2.514-7.62-3.771-13.161-3.771h-20.473v29.094h20.319c5.542,0,9.955-1.283,13.239-3.849Z" fill="#fff"/>
+    <path d="M295.98,116.399v-41.1h19.55v39.715c0,5.438,1.206,9.646,3.618,12.623,2.412,2.975,5.927,4.464,10.545,4.464,9.236,0,13.854-5.697,13.854-17.087v-39.715h19.55v41.254c0,6.055-1.411,11.596-4.233,16.625-2.822,5.029-6.773,8.98-11.853,11.853-5.08,2.874-10.852,4.311-17.318,4.311-10.57,0-18.831-3.028-24.784-9.083-5.952-6.055-8.928-14.009-8.928-23.86Z" fill="#fff"/>
+    <path d="M420.545,93.463c-2.258-.205-4.156-.308-5.696-.308-7.902,0-12.347,1.42-15.609,5.725-3.57,4.711-3.822,12.35-3.822,19.431v29.338h-19.396v-72.349h17.092l1.842,9.666c2.155-4.104,4.142-6.546,7.634-8.589,3.55-2.077,7.384-2.616,12.721-2.616,2.052,0,3.797.154,5.234.462v19.242Z" fill="#fff"/>
+    <path d="M495.261,92.154c3.233,5.798,4.849,12.238,4.849,19.319,0,7.389-1.514,13.958-4.541,19.704-3.028,5.747-7.132,10.186-12.315,13.316-5.182,3.129-10.904,4.695-17.164,4.695-4.618,0-8.8-.821-12.546-2.463-3.746-1.643-6.902-3.849-9.467-6.62v40.177h-19.396v-67.577c0-7.697,1.668-14.496,5.003-20.396,3.335-5.901,7.876-10.493,13.623-13.778s12.161-4.926,19.242-4.926,13.495,1.642,19.242,4.926c5.747,3.284,10.237,7.824,13.469,13.623ZM480.868,111.473c0-6.157-1.719-11.186-5.157-15.086-3.438-3.9-7.825-5.849-13.162-5.849s-9.775,1.924-13.315,5.772c-3.541,3.849-5.311,8.903-5.311,15.162,0,6.569,1.873,11.673,5.619,15.318,3.746,3.643,8.133,5.464,13.161,5.464,5.234,0,9.57-1.924,13.008-5.773,3.438-3.848,5.157-8.85,5.157-15.009Z" fill="#fff"/>
+    <path d="M511.848,147.649V42.664h5.415c8.657,0,13.981,5.51,13.981,13.981v91.004h-19.396Z" fill="#fff"/>
+    <g>
+      <path d="M909.311,147.649V42.664h-5.415c-8.657,0-13.981,5.51-13.981,13.981v91.004h19.396Z" fill="#fff"/>
+      <path d="M640.162,42.664h27.247l25.553,62.96c2.874,6.978,4.823,12.366,5.85,16.162h.308c1.026-3.797,2.976-9.184,5.85-16.162l25.553-62.96h27.247v104.985h-19.858v-70.349c0-2.771.103-5.08.308-6.926h-.308c-.513,2.154-1.334,4.566-2.463,7.235l-28.324,68.808h-16.317l-28.324-68.808c-1.026-2.361-1.899-4.772-2.617-7.235h-.308c.205,1.846.308,4.155.308,6.926v70.349h-19.704V42.664Z" fill="#fff"/>
+      <path d="M838.117,91.616c3.284,5.747,4.926,12.418,4.926,20.011v36.021h-7.56c-7.106,0-10.775-3.722-10.775-10.775h0c-2.36,4.001-5.679,7.081-9.681,9.235-4.002,2.155-8.62,3.234-13.854,3.234-6.363,0-12.186-1.591-17.472-4.772-5.285-3.181-9.467-7.646-12.546-13.393-3.079-5.746-4.618-12.315-4.618-19.704,0-7.081,1.668-13.495,5.003-19.242,3.335-5.746,7.928-10.261,13.777-13.546,5.85-3.284,12.366-4.926,19.55-4.926,7.286,0,13.829,1.54,19.627,4.618,5.798,3.078,10.339,7.492,13.623,13.238ZM823.802,111.473c0-6.157-1.796-11.16-5.388-15.009-3.592-3.848-8.107-5.772-13.546-5.772s-9.98,1.949-13.623,5.849c-3.643,3.9-5.465,8.878-5.465,14.932,0,6.158,1.796,11.161,5.388,15.009,3.592,3.849,8.159,5.773,13.7,5.773,5.131,0,9.57-1.797,13.316-5.387,3.746-3.592,5.619-8.724,5.619-15.395Z" fill="#fff"/>
+      <path d="M854.357,51.901c0-3.284,1.206-6.106,3.618-8.466,2.412-2.361,5.311-3.541,8.697-3.541,3.284,0,6.132,1.18,8.543,3.541,2.412,2.36,3.618,5.181,3.618,8.466s-1.206,6.081-3.618,8.39c-2.411,2.308-5.259,3.463-8.543,3.463-3.386,0-6.286-1.155-8.697-3.463-2.411-2.309-3.618-5.106-3.618-8.39ZM856.974,147.649v-72.349h19.396v72.349h-19.396Z" fill="#fff"/>
+    </g>
+    <path d="M596.23,123.623c-.447.845-.963,1.646-1.594,2.376-.284.328-.587.645-.909.951-2.048,1.945-5.064,3.595-9.047,4.951-4.469,1.521-8.679,1.574-12.632.155-3.952-1.42-7.24-4.23-9.863-8.432l51.731-17.613c-.401-1.815-1.015-3.937-1.842-6.366-2.282-6.703-5.831-12.27-10.646-16.702-4.815-4.431-10.375-7.308-16.679-8.631-6.305-1.323-12.711-.876-19.22,1.341-6.703,2.282-12.205,5.863-16.507,10.742-4.301,4.879-7.031,10.552-8.191,17.017-1.159,6.466-.581,13.099,1.734,19.899,2.349,6.898,5.93,12.563,10.745,16.994,4.815,4.432,10.44,7.259,16.873,8.484,6.434,1.224,13.148.646,20.142-1.736,7.383-2.514,13.384-6.699,18.004-12.554,1.796-2.276,3.213-4.677,4.249-7.23.479-1.18.868-2.397,1.185-3.645h-17.535ZM560.516,98.661c2.249-3.584,5.657-6.153,10.223-7.708,4.469-1.521,8.728-1.509,12.778.039,4.05,1.548,7.045,4.214,8.984,8l-34.827,11.858c-.354-4.542.594-8.604,2.842-12.189Z" fill="#fff"/>
+  </g>
+</svg>
+      </div>
+    </div>
+
+    <!-- V_A on dark -->
+    <div class="logo-variant-card dark-bg">
+      <span class="logo-variant-label" style="color:rgba(255,255,255,0.4)">V_A · Fond sombre</span>
+      <div style="padding:var(--sp-lg) 0;width:100%">
+        <svg style="max-width:100%;height:auto;display:block" id="b" data-name="Calque 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 909.311 200">
+  <path d="M139.555,30.832L83.334,3.269c-8.89-4.359-19.297-4.359-28.187,0L17.922,25.683C2.876,35.313,0,38.958,0,54.429v136.101c0,8.799,10.969,12.823,16.659,6.111l27.459-32.395,30.024,14.72c8.89,4.359,19.297,4.359,28.187,0l37.226-22.414c10.969-5.378,17.922-16.53,17.922-28.746V59.578c0-12.217-6.952-23.369-17.922-28.746ZM88.236,148.044c0,7.475-7.837,12.36-14.548,9.07l-41.852-20.519c-5.984-2.934-9.777-9.017-9.777-15.681v-60.718c0-6.879,7.213-11.376,13.39-8.348l43.924,21.535c5.425,2.66,8.863,8.175,8.863,14.217v60.445Z" fill="#fff"/>
+  <g>
+    <path d="M283.131,57.828c3.13,4.977,4.695,10.955,4.695,17.933s-1.565,12.956-4.695,17.933c-3.13,4.977-7.363,8.775-12.7,11.392-5.336,2.617-11.237,3.925-17.702,3.925h-23.398v38.638h-19.704V42.664h43.102c6.465,0,12.366,1.283,17.702,3.849,5.337,2.566,9.57,6.337,12.7,11.315ZM262.889,86.536c3.284-2.566,4.926-6.157,4.926-10.775s-1.616-8.184-4.849-10.699c-3.233-2.514-7.62-3.771-13.161-3.771h-20.473v29.094h20.319c5.542,0,9.955-1.283,13.239-3.849Z" fill="#fff"/>
+    <path d="M295.98,116.399v-41.1h19.55v39.715c0,5.438,1.206,9.646,3.618,12.623,2.412,2.975,5.927,4.464,10.545,4.464,9.236,0,13.854-5.697,13.854-17.087v-39.715h19.55v41.254c0,6.055-1.411,11.596-4.233,16.625-2.822,5.029-6.773,8.98-11.853,11.853-5.08,2.874-10.852,4.311-17.318,4.311-10.57,0-18.831-3.028-24.784-9.083-5.952-6.055-8.928-14.009-8.928-23.86Z" fill="#fff"/>
+    <path d="M420.545,93.463c-2.258-.205-4.156-.308-5.696-.308-7.902,0-12.347,1.42-15.609,5.725-3.57,4.711-3.822,12.35-3.822,19.431v29.338h-19.396v-72.349h17.092l1.842,9.666c2.155-4.104,4.142-6.546,7.634-8.589,3.55-2.077,7.384-2.616,12.721-2.616,2.052,0,3.797.154,5.234.462v19.242Z" fill="#fff"/>
+    <path d="M495.261,92.154c3.233,5.798,4.849,12.238,4.849,19.319,0,7.389-1.514,13.958-4.541,19.704-3.028,5.747-7.132,10.186-12.315,13.316-5.182,3.129-10.904,4.695-17.164,4.695-4.618,0-8.8-.821-12.546-2.463-3.746-1.643-6.902-3.849-9.467-6.62v40.177h-19.396v-67.577c0-7.697,1.668-14.496,5.003-20.396,3.335-5.901,7.876-10.493,13.623-13.778s12.161-4.926,19.242-4.926,13.495,1.642,19.242,4.926c5.747,3.284,10.237,7.824,13.469,13.623ZM480.868,111.473c0-6.157-1.719-11.186-5.157-15.086-3.438-3.9-7.825-5.849-13.162-5.849s-9.775,1.924-13.315,5.772c-3.541,3.849-5.311,8.903-5.311,15.162,0,6.569,1.873,11.673,5.619,15.318,3.746,3.643,8.133,5.464,13.161,5.464,5.234,0,9.57-1.924,13.008-5.773,3.438-3.848,5.157-8.85,5.157-15.009Z" fill="#fff"/>
+    <path d="M511.848,147.649V42.664h5.415c8.657,0,13.981,5.51,13.981,13.981v91.004h-19.396Z" fill="#fff"/>
+    <g>
+      <path d="M909.311,147.649V42.664h-5.415c-8.657,0-13.981,5.51-13.981,13.981v91.004h19.396Z" fill="#fff"/>
+      <path d="M640.162,42.664h27.247l25.553,62.96c2.874,6.978,4.823,12.366,5.85,16.162h.308c1.026-3.797,2.976-9.184,5.85-16.162l25.553-62.96h27.247v104.985h-19.858v-70.349c0-2.771.103-5.08.308-6.926h-.308c-.513,2.154-1.334,4.566-2.463,7.235l-28.324,68.808h-16.317l-28.324-68.808c-1.026-2.361-1.899-4.772-2.617-7.235h-.308c.205,1.846.308,4.155.308,6.926v70.349h-19.704V42.664Z" fill="#fff"/>
+      <path d="M838.117,91.616c3.284,5.747,4.926,12.418,4.926,20.011v36.021h-7.56c-7.106,0-10.775-3.722-10.775-10.775h0c-2.36,4.001-5.679,7.081-9.681,9.235-4.002,2.155-8.62,3.234-13.854,3.234-6.363,0-12.186-1.591-17.472-4.772-5.285-3.181-9.467-7.646-12.546-13.393-3.079-5.746-4.618-12.315-4.618-19.704,0-7.081,1.668-13.495,5.003-19.242,3.335-5.746,7.928-10.261,13.777-13.546,5.85-3.284,12.366-4.926,19.55-4.926,7.286,0,13.829,1.54,19.627,4.618,5.798,3.078,10.339,7.492,13.623,13.238ZM823.802,111.473c0-6.157-1.796-11.16-5.388-15.009-3.592-3.848-8.107-5.772-13.546-5.772s-9.98,1.949-13.623,5.849c-3.643,3.9-5.465,8.878-5.465,14.932,0,6.158,1.796,11.161,5.388,15.009,3.592,3.849,8.159,5.773,13.7,5.773,5.131,0,9.57-1.797,13.316-5.387,3.746-3.592,5.619-8.724,5.619-15.395Z" fill="#fff"/>
+      <path d="M854.357,51.901c0-3.284,1.206-6.106,3.618-8.466,2.412-2.361,5.311-3.541,8.697-3.541,3.284,0,6.132,1.18,8.543,3.541,2.412,2.36,3.618,5.181,3.618,8.466s-1.206,6.081-3.618,8.39c-2.411,2.308-5.259,3.463-8.543,3.463-3.386,0-6.286-1.155-8.697-3.463-2.411-2.309-3.618-5.106-3.618-8.39ZM856.974,147.649v-72.349h19.396v72.349h-19.396Z" fill="#fff"/>
+    </g>
+    <path d="M596.23,123.623c-.447.845-.963,1.646-1.594,2.376-.284.328-.587.645-.909.951-2.048,1.945-5.064,3.595-9.047,4.951-4.469,1.521-8.679,1.574-12.632.155-3.952-1.42-7.24-4.23-9.863-8.432l51.731-17.613c-.401-1.815-1.015-3.937-1.842-6.366-2.282-6.703-5.831-12.27-10.646-16.702-4.815-4.431-10.375-7.308-16.679-8.631-6.305-1.323-12.711-.876-19.22,1.341-6.703,2.282-12.205,5.863-16.507,10.742-4.301,4.879-7.031,10.552-8.191,17.017-1.159,6.466-.581,13.099,1.734,19.899,2.349,6.898,5.93,12.563,10.745,16.994,4.815,4.432,10.44,7.259,16.873,8.484,6.434,1.224,13.148.646,20.142-1.736,7.383-2.514,13.384-6.699,18.004-12.554,1.796-2.276,3.213-4.677,4.249-7.23.479-1.18.868-2.397,1.185-3.645h-17.535ZM560.516,98.661c2.249-3.584,5.657-6.153,10.223-7.708,4.469-1.521,8.728-1.509,12.778.039,4.05,1.548,7.045,4.214,8.984,8l-34.827,11.858c-.354-4.542.594-8.604,2.842-12.189Z" fill="#fff"/>
+  </g>
+</svg>
+      </div>
+    </div>
+
+    <!-- V_A on gradient -->
+    <div class="logo-variant-card gradient-bg">
+      <span class="logo-variant-label" style="color:rgba(255,255,255,0.5)">V_A · Fond gradient</span>
+      <div style="padding:var(--sp-lg) 0;width:100%">
+        <svg style="max-width:100%;height:auto;display:block" id="b" data-name="Calque 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 909.311 200">
+  <path d="M139.555,30.832L83.334,3.269c-8.89-4.359-19.297-4.359-28.187,0L17.922,25.683C2.876,35.313,0,38.958,0,54.429v136.101c0,8.799,10.969,12.823,16.659,6.111l27.459-32.395,30.024,14.72c8.89,4.359,19.297,4.359,28.187,0l37.226-22.414c10.969-5.378,17.922-16.53,17.922-28.746V59.578c0-12.217-6.952-23.369-17.922-28.746ZM88.236,148.044c0,7.475-7.837,12.36-14.548,9.07l-41.852-20.519c-5.984-2.934-9.777-9.017-9.777-15.681v-60.718c0-6.879,7.213-11.376,13.39-8.348l43.924,21.535c5.425,2.66,8.863,8.175,8.863,14.217v60.445Z" fill="#fff"/>
+  <g>
+    <path d="M283.131,57.828c3.13,4.977,4.695,10.955,4.695,17.933s-1.565,12.956-4.695,17.933c-3.13,4.977-7.363,8.775-12.7,11.392-5.336,2.617-11.237,3.925-17.702,3.925h-23.398v38.638h-19.704V42.664h43.102c6.465,0,12.366,1.283,17.702,3.849,5.337,2.566,9.57,6.337,12.7,11.315ZM262.889,86.536c3.284-2.566,4.926-6.157,4.926-10.775s-1.616-8.184-4.849-10.699c-3.233-2.514-7.62-3.771-13.161-3.771h-20.473v29.094h20.319c5.542,0,9.955-1.283,13.239-3.849Z" fill="#fff"/>
+    <path d="M295.98,116.399v-41.1h19.55v39.715c0,5.438,1.206,9.646,3.618,12.623,2.412,2.975,5.927,4.464,10.545,4.464,9.236,0,13.854-5.697,13.854-17.087v-39.715h19.55v41.254c0,6.055-1.411,11.596-4.233,16.625-2.822,5.029-6.773,8.98-11.853,11.853-5.08,2.874-10.852,4.311-17.318,4.311-10.57,0-18.831-3.028-24.784-9.083-5.952-6.055-8.928-14.009-8.928-23.86Z" fill="#fff"/>
+    <path d="M420.545,93.463c-2.258-.205-4.156-.308-5.696-.308-7.902,0-12.347,1.42-15.609,5.725-3.57,4.711-3.822,12.35-3.822,19.431v29.338h-19.396v-72.349h17.092l1.842,9.666c2.155-4.104,4.142-6.546,7.634-8.589,3.55-2.077,7.384-2.616,12.721-2.616,2.052,0,3.797.154,5.234.462v19.242Z" fill="#fff"/>
+    <path d="M495.261,92.154c3.233,5.798,4.849,12.238,4.849,19.319,0,7.389-1.514,13.958-4.541,19.704-3.028,5.747-7.132,10.186-12.315,13.316-5.182,3.129-10.904,4.695-17.164,4.695-4.618,0-8.8-.821-12.546-2.463-3.746-1.643-6.902-3.849-9.467-6.62v40.177h-19.396v-67.577c0-7.697,1.668-14.496,5.003-20.396,3.335-5.901,7.876-10.493,13.623-13.778s12.161-4.926,19.242-4.926,13.495,1.642,19.242,4.926c5.747,3.284,10.237,7.824,13.469,13.623ZM480.868,111.473c0-6.157-1.719-11.186-5.157-15.086-3.438-3.9-7.825-5.849-13.162-5.849s-9.775,1.924-13.315,5.772c-3.541,3.849-5.311,8.903-5.311,15.162,0,6.569,1.873,11.673,5.619,15.318,3.746,3.643,8.133,5.464,13.161,5.464,5.234,0,9.57-1.924,13.008-5.773,3.438-3.848,5.157-8.85,5.157-15.009Z" fill="#fff"/>
+    <path d="M511.848,147.649V42.664h5.415c8.657,0,13.981,5.51,13.981,13.981v91.004h-19.396Z" fill="#fff"/>
+    <g>
+      <path d="M909.311,147.649V42.664h-5.415c-8.657,0-13.981,5.51-13.981,13.981v91.004h19.396Z" fill="#fff"/>
+      <path d="M640.162,42.664h27.247l25.553,62.96c2.874,6.978,4.823,12.366,5.85,16.162h.308c1.026-3.797,2.976-9.184,5.85-16.162l25.553-62.96h27.247v104.985h-19.858v-70.349c0-2.771.103-5.08.308-6.926h-.308c-.513,2.154-1.334,4.566-2.463,7.235l-28.324,68.808h-16.317l-28.324-68.808c-1.026-2.361-1.899-4.772-2.617-7.235h-.308c.205,1.846.308,4.155.308,6.926v70.349h-19.704V42.664Z" fill="#fff"/>
+      <path d="M838.117,91.616c3.284,5.747,4.926,12.418,4.926,20.011v36.021h-7.56c-7.106,0-10.775-3.722-10.775-10.775h0c-2.36,4.001-5.679,7.081-9.681,9.235-4.002,2.155-8.62,3.234-13.854,3.234-6.363,0-12.186-1.591-17.472-4.772-5.285-3.181-9.467-7.646-12.546-13.393-3.079-5.746-4.618-12.315-4.618-19.704,0-7.081,1.668-13.495,5.003-19.242,3.335-5.746,7.928-10.261,13.777-13.546,5.85-3.284,12.366-4.926,19.55-4.926,7.286,0,13.829,1.54,19.627,4.618,5.798,3.078,10.339,7.492,13.623,13.238ZM823.802,111.473c0-6.157-1.796-11.16-5.388-15.009-3.592-3.848-8.107-5.772-13.546-5.772s-9.98,1.949-13.623,5.849c-3.643,3.9-5.465,8.878-5.465,14.932,0,6.158,1.796,11.161,5.388,15.009,3.592,3.849,8.159,5.773,13.7,5.773,5.131,0,9.57-1.797,13.316-5.387,3.746-3.592,5.619-8.724,5.619-15.395Z" fill="#fff"/>
+      <path d="M854.357,51.901c0-3.284,1.206-6.106,3.618-8.466,2.412-2.361,5.311-3.541,8.697-3.541,3.284,0,6.132,1.18,8.543,3.541,2.412,2.36,3.618,5.181,3.618,8.466s-1.206,6.081-3.618,8.39c-2.411,2.308-5.259,3.463-8.543,3.463-3.386,0-6.286-1.155-8.697-3.463-2.411-2.309-3.618-5.106-3.618-8.39ZM856.974,147.649v-72.349h19.396v72.349h-19.396Z" fill="#fff"/>
+    </g>
+    <path d="M596.23,123.623c-.447.845-.963,1.646-1.594,2.376-.284.328-.587.645-.909.951-2.048,1.945-5.064,3.595-9.047,4.951-4.469,1.521-8.679,1.574-12.632.155-3.952-1.42-7.24-4.23-9.863-8.432l51.731-17.613c-.401-1.815-1.015-3.937-1.842-6.366-2.282-6.703-5.831-12.27-10.646-16.702-4.815-4.431-10.375-7.308-16.679-8.631-6.305-1.323-12.711-.876-19.22,1.341-6.703,2.282-12.205,5.863-16.507,10.742-4.301,4.879-7.031,10.552-8.191,17.017-1.159,6.466-.581,13.099,1.734,19.899,2.349,6.898,5.93,12.563,10.745,16.994,4.815,4.432,10.44,7.259,16.873,8.484,6.434,1.224,13.148.646,20.142-1.736,7.383-2.514,13.384-6.699,18.004-12.554,1.796-2.276,3.213-4.677,4.249-7.23.479-1.18.868-2.397,1.185-3.645h-17.535ZM560.516,98.661c2.249-3.584,5.657-6.153,10.223-7.708,4.469-1.521,8.728-1.509,12.778.039,4.05,1.548,7.045,4.214,8.984,8l-34.827,11.858c-.354-4.542.594-8.604,2.842-12.189Z" fill="#fff"/>
+  </g>
+</svg>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- V_B and V_C side by side -->
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-lg);margin-bottom:var(--sp-2xl)">
+
+    <div class="logo-variant-card light-bg" style="min-height:200px">
+      <span class="logo-variant-label">V_B · Compact + texte</span>
+      <div style="background:var(--pm-400);padding:var(--sp-lg);border-radius:var(--r-md);width:100%;display:flex;justify-content:center">
+        <div style="width:120px"><svg style="max-width:100%;height:auto;display:block" id="b" data-name="Calque 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 189.273 200">
+  <path d="M143.038,23.316L100.524,2.472c-6.723-3.296-14.592-3.296-21.315,0l-28.15,16.95c-11.378,7.282-13.553,10.039-13.553,21.738v102.922c0,6.654,8.295,9.697,12.598,4.621l20.765-24.497,22.705,11.131c6.723,3.296,14.593,3.296,21.315,0l28.151-16.95c8.295-4.067,13.553-12.5,13.553-21.738v-51.595c0-9.239-5.258-17.672-13.553-21.738ZM104.23,111.953c0,5.652-5.926,9.347-11.001,6.859l-31.649-15.517c-4.525-2.218-7.393-6.819-7.393-11.859v-45.916c0-5.202,5.454-8.603,10.125-6.313l33.216,16.285c4.102,2.011,6.703,6.182,6.703,10.751v45.709Z" fill="#fff"/>
+  <g>
+    <path d="M19.884,166.874c.847,1.346,1.27,2.963,1.27,4.851s-.423,3.505-1.27,4.851c-.847,1.346-1.992,2.374-3.435,3.082-1.444.708-3.04,1.062-4.789,1.062h-6.33v10.452H0v-28.4h11.66c1.749,0,3.345.347,4.789,1.041,1.444.694,2.589,1.714,3.435,3.061ZM14.408,174.64c.888-.694,1.333-1.665,1.333-2.915s-.437-2.214-1.312-2.894c-.874-.68-2.061-1.02-3.56-1.02h-5.538v7.87h5.497c1.499,0,2.693-.347,3.581-1.041Z" fill="#fff"/>
+    <path d="M23.359,182.719v-11.118h5.288v10.743c0,1.471.326,2.609.979,3.415.652.805,1.603,1.208,2.852,1.208,2.498,0,3.748-1.541,3.748-4.622v-10.743h5.288v11.16c0,1.638-.382,3.137-1.145,4.497-.763,1.36-1.832,2.429-3.206,3.206-1.374.777-2.936,1.166-4.685,1.166-2.859,0-5.094-.819-6.704-2.457-1.61-1.638-2.415-3.789-2.415-6.455Z" fill="#fff"/>
+    <path d="M57.056,176.514c-.611-.055-1.124-.083-1.541-.083-2.138,0-3.34.384-4.223,1.549-.966,1.275-1.034,3.341-1.034,5.256v7.936h-5.247v-19.571h4.624l.498,2.615c.583-1.11,1.12-1.771,2.065-2.324.96-.562,1.998-.708,3.441-.708.555,0,1.027.042,1.416.125v5.205Z" fill="#fff"/>
+    <path d="M77.267,176.16c.875,1.568,1.312,3.311,1.312,5.226,0,1.999-.409,3.776-1.228,5.33-.819,1.555-1.929,2.755-3.331,3.602-1.402.846-2.95,1.27-4.643,1.27-1.249,0-2.381-.222-3.394-.666-1.013-.444-1.867-1.041-2.561-1.791v10.868h-5.247v-18.28c0-2.082.451-3.921,1.353-5.517.902-1.596,2.131-2.839,3.685-3.727,1.555-.888,3.29-1.333,5.205-1.333s3.651.444,5.205,1.333c1.555.888,2.769,2.117,3.644,3.685ZM73.374,181.386c0-1.665-.465-3.026-1.395-4.081-.93-1.055-2.117-1.582-3.56-1.582s-2.644.521-3.602,1.561c-.958,1.041-1.437,2.408-1.437,4.102,0,1.777.507,3.158,1.52,4.144,1.013.985,2.2,1.478,3.56,1.478,1.416,0,2.589-.521,3.519-1.562.93-1.041,1.395-2.394,1.395-4.06Z" fill="#fff"/>
+    <path d="M81.754,191.172v-28.4h1.465c2.342,0,3.782,1.491,3.782,3.782v24.618h-5.247Z" fill="#fff"/>
+    <g>
+      <path d="M189.273,191.172v-28.4h-1.465c-2.342,0-3.782,1.491-3.782,3.782v24.618h5.247Z" fill="#fff"/>
+      <path d="M116.465,162.772h7.371l6.912,17.032c.777,1.888,1.305,3.345,1.582,4.372h.083c.278-1.027.805-2.484,1.582-4.372l6.912-17.032h7.371v28.4h-5.372v-19.03c0-.75.028-1.374.083-1.874h-.083c-.139.583-.361,1.235-.666,1.957l-7.662,18.613h-4.414l-7.662-18.613c-.278-.639-.514-1.291-.708-1.957h-.083c.056.499.083,1.124.083,1.874v19.03h-5.33v-28.4Z" fill="#fff"/>
+      <path d="M170.014,176.015c.888,1.555,1.333,3.359,1.333,5.413v9.744h-2.045c-1.922,0-2.915-1.007-2.915-2.915h0c-.638,1.082-1.536,1.916-2.619,2.498-1.083.583-2.332.875-3.748.875-1.721,0-3.297-.43-4.726-1.291s-2.561-2.068-3.394-3.623c-.833-1.554-1.249-3.331-1.249-5.33,0-1.916.451-3.651,1.353-5.205.902-1.554,2.145-2.776,3.727-3.664,1.582-.888,3.345-1.333,5.288-1.333,1.971,0,3.741.417,5.309,1.249,1.568.833,2.797,2.027,3.685,3.581ZM166.142,181.386c0-1.665-.486-3.019-1.457-4.06-.972-1.041-2.193-1.561-3.664-1.561s-2.7.527-3.685,1.582c-.986,1.055-1.478,2.402-1.478,4.039,0,1.666.486,3.019,1.457,4.06.972,1.041,2.207,1.562,3.706,1.562,1.388,0,2.589-.486,3.602-1.457,1.013-.972,1.52-2.36,1.52-4.164Z" fill="#fff"/>
+      <path d="M174.407,165.271c0-.888.326-1.652.979-2.29.652-.639,1.437-.958,2.353-.958.888,0,1.659.319,2.311.958.652.638.979,1.402.979,2.29s-.326,1.645-.979,2.27c-.652.624-1.423.937-2.311.937-.916,0-1.7-.313-2.353-.937-.652-.625-.979-1.381-.979-2.27ZM175.115,191.172v-19.571h5.247v19.571h-5.247Z" fill="#fff"/>
+    </g>
+    <path d="M104.581,184.673c-.121.229-.261.445-.431.643-.077.089-.159.175-.246.257-.554.526-1.37.972-2.447,1.339-1.209.412-2.348.426-3.417.042-1.069-.384-1.958-1.144-2.668-2.281l13.994-4.765c-.109-.491-.275-1.065-.498-1.722-.617-1.813-1.577-3.319-2.88-4.518-1.303-1.199-2.807-1.977-4.512-2.335-1.705-.358-3.438-.237-5.199.363-1.813.617-3.302,1.586-4.465,2.906-1.164,1.32-1.902,2.854-2.216,4.603-.314,1.749-.157,3.544.469,5.383.635,1.866,1.604,3.398,2.907,4.597,1.303,1.199,2.824,1.964,4.564,2.295,1.74.331,3.557.175,5.449-.47,1.997-.68,3.621-1.812,4.87-3.396.486-.616.869-1.265,1.15-1.956.13-.319.235-.648.32-.986h-4.743ZM94.92,177.92c.608-.969,1.53-1.664,2.765-2.085,1.209-.412,2.361-.408,3.457.01,1.096.419,1.906,1.14,2.43,2.164l-9.421,3.208c-.096-1.229.161-2.327.769-3.297Z" fill="#fff"/>
+  </g>
+</svg></div>
+      </div>
+    </div>
+
+    <div class="logo-variant-card light-bg" style="min-height:200px">
+      <span class="logo-variant-label">V_C · Picto mark seul</span>
+      <div style="background:var(--pm-400);padding:var(--sp-lg);border-radius:var(--r-md);width:100%;display:flex;justify-content:center">
+        <div style="width:80px"><svg style="max-width:100%;height:auto;display:block" id="b" data-name="Calque 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 157.477 200">
+  <path d="M139.555,30.832L83.334,3.269c-8.89-4.359-19.297-4.359-28.187,0L17.922,25.683C2.876,35.313,0,38.958,0,54.429v136.101c0,8.799,10.969,12.823,16.659,6.111l27.459-32.395,30.024,14.72c8.89,4.359,19.297,4.359,28.187,0l37.226-22.414c10.969-5.378,17.922-16.53,17.922-28.746V59.578c0-12.217-6.952-23.369-17.922-28.746ZM88.236,148.044c0,7.475-7.837,12.36-14.548,9.07l-41.852-20.519c-5.984-2.934-9.777-9.017-9.777-15.681v-60.718c0-6.879,7.213-11.376,13.39-8.348l43.924,21.535c5.425,2.66,8.863,8.175,8.863,14.217v60.445Z" fill="#fff"/>
+</svg></div>
+      </div>
+    </div>
+
+    <div class="logo-variant-card light-bg" style="min-height:200px">
+      <span class="logo-variant-label">V_D · Picto mark variante</span>
+      <div style="background:var(--pm-400);padding:var(--sp-lg);border-radius:var(--r-md);width:100%;display:flex;justify-content:center">
+        <div style="width:80px"><svg style="max-width:100%;height:auto;display:block" id="b" data-name="Calque 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144.808 200">
+  <path d="M128.328,28.352L76.63,3.006c-8.175-4.008-17.744-4.008-25.919,0L16.48,23.617C2.644,32.472,0,35.824,0,50.051v125.152c0,8.091,10.087,11.791,15.319,5.619l25.25-29.788,27.609,13.536c8.175,4.008,17.745,4.008,25.919,0l34.231-20.611c10.087-4.945,16.48-15.2,16.48-26.434v-62.739c0-11.234-6.393-21.489-16.48-26.434ZM81.137,136.134c0,6.873-7.206,11.366-13.378,8.34l-38.485-18.868c-5.502-2.698-8.99-8.292-8.99-14.42v-55.833c0-6.326,6.632-10.461,12.312-7.676l40.391,19.802c4.988,2.446,8.15,7.517,8.15,13.073v55.582Z" fill="#fff"/>
+  <g>
+    <path d="M47.133,180.899c.488.776.732,1.709.732,2.797s-.244,2.021-.732,2.797c-.488.776-1.149,1.369-1.981,1.777-.832.408-1.753.612-2.761.612h-3.65v6.027h-3.074v-16.376h6.723c1.008,0,1.929.2,2.761.6.832.4,1.493.988,1.981,1.765ZM43.975,185.377c.512-.4.768-.96.768-1.681s-.252-1.277-.756-1.669c-.504-.392-1.189-.588-2.053-.588h-3.194v4.538h3.17c.864,0,1.553-.2,2.065-.6Z" fill="#fff"/>
+    <path d="M49.137,190.035v-6.411h3.05v6.195c0,.848.188,1.505.564,1.969.376.464.924.696,1.645.696,1.441,0,2.161-.889,2.161-2.665v-6.195h3.05v6.435c0,.945-.22,1.809-.66,2.593s-1.057,1.401-1.849,1.849c-.792.448-1.693.672-2.701.672-1.649,0-2.937-.472-3.866-1.417-.928-.945-1.393-2.185-1.393-3.722Z" fill="#fff"/>
+    <path d="M68.567,186.457c-.352-.032-.648-.048-.888-.048-1.233,0-1.926.222-2.435.893-.557.735-.596,1.926-.596,3.031v4.576h-3.026v-11.286h2.666l.287,1.508c.336-.64.646-1.021,1.191-1.34.554-.324,1.152-.408,1.984-.408.32,0,.592.024.816.072v3.002Z" fill="#fff"/>
+    <path d="M80.222,186.253c.504.904.756,1.909.756,3.014,0,1.153-.236,2.177-.708,3.074-.472.897-1.113,1.589-1.921,2.077-.808.488-1.701.732-2.677.732-.72,0-1.373-.128-1.957-.384-.584-.256-1.077-.6-1.477-1.033v6.267h-3.025v-10.541c0-1.201.26-2.261.78-3.182.52-.921,1.229-1.637,2.125-2.149.896-.512,1.897-.768,3.001-.768s2.105.256,3.002.768c.896.512,1.597,1.22,2.101,2.125ZM77.977,189.267c0-.96-.268-1.745-.804-2.353s-1.221-.912-2.053-.912-1.525.3-2.077.9c-.552.6-.828,1.389-.828,2.365,0,1.025.292,1.821.876,2.389.584.568,1.269.852,2.053.852.816,0,1.493-.3,2.029-.901.536-.6.804-1.381.804-2.341Z" fill="#fff"/>
+    <path d="M82.809,194.91v-16.376h.845c1.35,0,2.181.86,2.181,2.181v14.195h-3.026Z" fill="#fff"/>
+    <g>
+      <path d="M144.808,194.91v-16.376h-.845c-1.35,0-2.181.86-2.181,2.181v14.195h3.026Z" fill="#fff"/>
+      <path d="M102.824,178.533h4.25l3.986,9.821c.448,1.089.752,1.929.912,2.521h.048c.16-.592.464-1.433.912-2.521l3.986-9.821h4.25v16.376h-3.098v-10.974c0-.432.016-.792.048-1.08h-.048c-.08.336-.208.712-.384,1.129l-4.418,10.733h-2.545l-4.418-10.733c-.16-.368-.296-.744-.408-1.129h-.048c.032.288.048.648.048,1.08v10.974h-3.074v-16.376Z" fill="#fff"/>
+      <path d="M133.703,186.169c.512.897.768,1.937.768,3.122v5.619h-1.179c-1.108,0-1.681-.581-1.681-1.681h0c-.368.624-.886,1.105-1.51,1.441-.624.336-1.345.504-2.161.504-.993,0-1.901-.248-2.725-.744s-1.477-1.193-1.957-2.089c-.48-.896-.72-1.921-.72-3.074,0-1.105.26-2.105.78-3.002.52-.896,1.237-1.601,2.149-2.113.912-.512,1.929-.768,3.05-.768,1.137,0,2.157.24,3.062.72.904.48,1.613,1.169,2.125,2.065ZM131.47,189.267c0-.96-.28-1.741-.84-2.341-.56-.6-1.265-.9-2.113-.9s-1.557.304-2.125.912c-.568.608-.852,1.385-.852,2.329,0,.961.28,1.741.84,2.341.56.6,1.273.901,2.137.901.8,0,1.493-.28,2.077-.84.584-.56.876-1.361.876-2.401Z" fill="#fff"/>
+      <path d="M136.236,179.974c0-.512.188-.952.564-1.321.376-.368.828-.552,1.357-.552.512,0,.957.184,1.333.552.376.368.564.808.564,1.321s-.188.949-.564,1.309c-.376.36-.82.54-1.333.54-.528,0-.98-.18-1.357-.54-.376-.36-.564-.796-.564-1.309ZM136.644,194.91v-11.286h3.025v11.286h-3.025Z" fill="#fff"/>
+    </g>
+    <path d="M95.972,191.162c-.07.132-.15.257-.249.371-.044.051-.092.101-.142.148-.319.303-.79.561-1.411.772-.697.237-1.354.245-1.97.024-.616-.221-1.129-.66-1.538-1.315l8.069-2.747c-.063-.283-.158-.614-.287-.993-.356-1.046-.91-1.914-1.661-2.605-.751-.691-1.618-1.14-2.602-1.346s-1.983-.137-2.998.209c-1.046.356-1.904.915-2.575,1.676-.671.761-1.097,1.646-1.278,2.654-.181,1.009-.091,2.043.271,3.104.366,1.076.925,1.96,1.676,2.651.751.691,1.628,1.132,2.632,1.323,1.004.191,2.051.101,3.142-.271,1.152-.392,2.088-1.045,2.808-1.958.28-.355.501-.73.663-1.128.075-.184.135-.374.185-.569h-2.735ZM90.401,187.268c.351-.559.882-.96,1.595-1.202.697-.237,1.361-.235,1.993.006.632.241,1.099.657,1.401,1.248l-5.433,1.85c-.055-.708.093-1.342.443-1.901Z" fill="#fff"/>
+  </g>
+</svg></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Mark sizes -->
+  <div class="color-section-label">Tailles du picto mark</div>
+  <div class="logo-sizes" style="background:var(--navy)">
+    <div class="logo-size-item">
+      <div style="width:16px"><svg style="max-width:100%;height:auto;display:block" id="b" data-name="Calque 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 157.477 200">
+  <path d="M139.555,30.832L83.334,3.269c-8.89-4.359-19.297-4.359-28.187,0L17.922,25.683C2.876,35.313,0,38.958,0,54.429v136.101c0,8.799,10.969,12.823,16.659,6.111l27.459-32.395,30.024,14.72c8.89,4.359,19.297,4.359,28.187,0l37.226-22.414c10.969-5.378,17.922-16.53,17.922-28.746V59.578c0-12.217-6.952-23.369-17.922-28.746ZM88.236,148.044c0,7.475-7.837,12.36-14.548,9.07l-41.852-20.519c-5.984-2.934-9.777-9.017-9.777-15.681v-60.718c0-6.879,7.213-11.376,13.39-8.348l43.924,21.535c5.425,2.66,8.863,8.175,8.863,14.217v60.445Z" fill="#fff"/>
+</svg></div>
+      <div class="logo-size-label" style="color:rgba(255,255,255,0.5)">16px</div>
+    </div>
+    <div class="logo-size-item">
+      <div style="width:24px"><svg style="max-width:100%;height:auto;display:block" id="b" data-name="Calque 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 157.477 200">
+  <path d="M139.555,30.832L83.334,3.269c-8.89-4.359-19.297-4.359-28.187,0L17.922,25.683C2.876,35.313,0,38.958,0,54.429v136.101c0,8.799,10.969,12.823,16.659,6.111l27.459-32.395,30.024,14.72c8.89,4.359,19.297,4.359,28.187,0l37.226-22.414c10.969-5.378,17.922-16.53,17.922-28.746V59.578c0-12.217-6.952-23.369-17.922-28.746ZM88.236,148.044c0,7.475-7.837,12.36-14.548,9.07l-41.852-20.519c-5.984-2.934-9.777-9.017-9.777-15.681v-60.718c0-6.879,7.213-11.376,13.39-8.348l43.924,21.535c5.425,2.66,8.863,8.175,8.863,14.217v60.445Z" fill="#fff"/>
+</svg></div>
+      <div class="logo-size-label" style="color:rgba(255,255,255,0.5)">24px</div>
+    </div>
+    <div class="logo-size-item">
+      <div style="width:40px"><svg style="max-width:100%;height:auto;display:block" id="b" data-name="Calque 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 157.477 200">
+  <path d="M139.555,30.832L83.334,3.269c-8.89-4.359-19.297-4.359-28.187,0L17.922,25.683C2.876,35.313,0,38.958,0,54.429v136.101c0,8.799,10.969,12.823,16.659,6.111l27.459-32.395,30.024,14.72c8.89,4.359,19.297,4.359,28.187,0l37.226-22.414c10.969-5.378,17.922-16.53,17.922-28.746V59.578c0-12.217-6.952-23.369-17.922-28.746ZM88.236,148.044c0,7.475-7.837,12.36-14.548,9.07l-41.852-20.519c-5.984-2.934-9.777-9.017-9.777-15.681v-60.718c0-6.879,7.213-11.376,13.39-8.348l43.924,21.535c5.425,2.66,8.863,8.175,8.863,14.217v60.445Z" fill="#fff"/>
+</svg></div>
+      <div class="logo-size-label" style="color:rgba(255,255,255,0.5)">40px</div>
+    </div>
+    <div class="logo-size-item">
+      <div style="width:64px"><svg style="max-width:100%;height:auto;display:block" id="b" data-name="Calque 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 157.477 200">
+  <path d="M139.555,30.832L83.334,3.269c-8.89-4.359-19.297-4.359-28.187,0L17.922,25.683C2.876,35.313,0,38.958,0,54.429v136.101c0,8.799,10.969,12.823,16.659,6.111l27.459-32.395,30.024,14.72c8.89,4.359,19.297,4.359,28.187,0l37.226-22.414c10.969-5.378,17.922-16.53,17.922-28.746V59.578c0-12.217-6.952-23.369-17.922-28.746ZM88.236,148.044c0,7.475-7.837,12.36-14.548,9.07l-41.852-20.519c-5.984-2.934-9.777-9.017-9.777-15.681v-60.718c0-6.879,7.213-11.376,13.39-8.348l43.924,21.535c5.425,2.66,8.863,8.175,8.863,14.217v60.445Z" fill="#fff"/>
+</svg></div>
+      <div class="logo-size-label" style="color:rgba(255,255,255,0.5)">64px</div>
+    </div>
+    <div class="logo-size-item">
+      <div style="width:96px"><svg style="max-width:100%;height:auto;display:block" id="b" data-name="Calque 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 157.477 200">
+  <path d="M139.555,30.832L83.334,3.269c-8.89-4.359-19.297-4.359-28.187,0L17.922,25.683C2.876,35.313,0,38.958,0,54.429v136.101c0,8.799,10.969,12.823,16.659,6.111l27.459-32.395,30.024,14.72c8.89,4.359,19.297,4.359,28.187,0l37.226-22.414c10.969-5.378,17.922-16.53,17.922-28.746V59.578c0-12.217-6.952-23.369-17.922-28.746ZM88.236,148.044c0,7.475-7.837,12.36-14.548,9.07l-41.852-20.519c-5.984-2.934-9.777-9.017-9.777-15.681v-60.718c0-6.879,7.213-11.376,13.39-8.348l43.924,21.535c5.425,2.66,8.863,8.175,8.863,14.217v60.445Z" fill="#fff"/>
+</svg></div>
+      <div class="logo-size-label" style="color:rgba(255,255,255,0.5)">96px</div>
+    </div>
+  </div>
+
+  <!-- Don'ts -->
+  <div class="color-section-label">Liste des interdits</div>
+  <div class="logo-donts">
+    <div class="dont-card">
+      <div class="dont-badge">✕ Interdit</div>
+      <div class="dont-demo" style="background:#00BCD4;border-radius:6px">
+        <div style="width:100px;opacity:0.8"><svg style="max-width:100%;height:auto;display:block" id="b" data-name="Calque 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 157.477 200">
+  <path d="M139.555,30.832L83.334,3.269c-8.89-4.359-19.297-4.359-28.187,0L17.922,25.683C2.876,35.313,0,38.958,0,54.429v136.101c0,8.799,10.969,12.823,16.659,6.111l27.459-32.395,30.024,14.72c8.89,4.359,19.297,4.359,28.187,0l37.226-22.414c10.969-5.378,17.922-16.53,17.922-28.746V59.578c0-12.217-6.952-23.369-17.922-28.746ZM88.236,148.044c0,7.475-7.837,12.36-14.548,9.07l-41.852-20.519c-5.984-2.934-9.777-9.017-9.777-15.681v-60.718c0-6.879,7.213-11.376,13.39-8.348l43.924,21.535c5.425,2.66,8.863,8.175,8.863,14.217v60.445Z" fill="#fff"/>
+</svg></div>
+      </div>
+      <p>Fond de couleur secondaire ou hors charte</p>
+    </div>
+    <div class="dont-card">
+      <div class="dont-badge">✕ Interdit</div>
+      <div class="dont-demo">
+        <div style="width:100px;filter:hue-rotate(120deg)"><svg style="max-width:100%;height:auto;display:block" id="b" data-name="Calque 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 157.477 200">
+  <path d="M139.555,30.832L83.334,3.269c-8.89-4.359-19.297-4.359-28.187,0L17.922,25.683C2.876,35.313,0,38.958,0,54.429v136.101c0,8.799,10.969,12.823,16.659,6.111l27.459-32.395,30.024,14.72c8.89,4.359,19.297,4.359,28.187,0l37.226-22.414c10.969-5.378,17.922-16.53,17.922-28.746V59.578c0-12.217-6.952-23.369-17.922-28.746ZM88.236,148.044c0,7.475-7.837,12.36-14.548,9.07l-41.852-20.519c-5.984-2.934-9.777-9.017-9.777-15.681v-60.718c0-6.879,7.213-11.376,13.39-8.348l43.924,21.535c5.425,2.66,8.863,8.175,8.863,14.217v60.445Z" fill="#fff"/>
+</svg></div>
+      </div>
+      <p>Couleurs non prévues par la charte</p>
+    </div>
+    <div class="dont-card">
+      <div class="dont-badge">✕ Interdit</div>
+      <div class="dont-demo">
+        <div style="width:100px;transform:rotate(-15deg)"><svg style="max-width:100%;height:auto;display:block" id="b" data-name="Calque 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 157.477 200">
+  <path d="M139.555,30.832L83.334,3.269c-8.89-4.359-19.297-4.359-28.187,0L17.922,25.683C2.876,35.313,0,38.958,0,54.429v136.101c0,8.799,10.969,12.823,16.659,6.111l27.459-32.395,30.024,14.72c8.89,4.359,19.297,4.359,28.187,0l37.226-22.414c10.969-5.378,17.922-16.53,17.922-28.746V59.578c0-12.217-6.952-23.369-17.922-28.746ZM88.236,148.044c0,7.475-7.837,12.36-14.548,9.07l-41.852-20.519c-5.984-2.934-9.777-9.017-9.777-15.681v-60.718c0-6.879,7.213-11.376,13.39-8.348l43.924,21.535c5.425,2.66,8.863,8.175,8.863,14.217v60.445Z" fill="#fff"/>
+</svg></div>
+      </div>
+      <p>Logo incliné ou pivoté</p>
+    </div>
+    <div class="dont-card">
+      <div class="dont-badge">✕ Interdit</div>
+      <div class="dont-demo">
+        <div style="width:100px;filter:drop-shadow(4px 4px 8px rgba(0,0,0,0.5))"><svg style="max-width:100%;height:auto;display:block" id="b" data-name="Calque 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 157.477 200">
+  <path d="M139.555,30.832L83.334,3.269c-8.89-4.359-19.297-4.359-28.187,0L17.922,25.683C2.876,35.313,0,38.958,0,54.429v136.101c0,8.799,10.969,12.823,16.659,6.111l27.459-32.395,30.024,14.72c8.89,4.359,19.297,4.359,28.187,0l37.226-22.414c10.969-5.378,17.922-16.53,17.922-28.746V59.578c0-12.217-6.952-23.369-17.922-28.746ZM88.236,148.044c0,7.475-7.837,12.36-14.548,9.07l-41.852-20.519c-5.984-2.934-9.777-9.017-9.777-15.681v-60.718c0-6.879,7.213-11.376,13.39-8.348l43.924,21.535c5.425,2.66,8.863,8.175,8.863,14.217v60.445Z" fill="#fff"/>
+</svg></div>
+      </div>
+      <p>Effets ombre portée, reflet ou autre</p>
+    </div>
+    <div class="dont-card">
+      <div class="dont-badge">✕ Interdit</div>
+      <div class="dont-demo">
+        <div style="width:100px;transform:scaleX(1.5)"><svg style="max-width:100%;height:auto;display:block" id="b" data-name="Calque 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 157.477 200">
+  <path d="M139.555,30.832L83.334,3.269c-8.89-4.359-19.297-4.359-28.187,0L17.922,25.683C2.876,35.313,0,38.958,0,54.429v136.101c0,8.799,10.969,12.823,16.659,6.111l27.459-32.395,30.024,14.72c8.89,4.359,19.297,4.359,28.187,0l37.226-22.414c10.969-5.378,17.922-16.53,17.922-28.746V59.578c0-12.217-6.952-23.369-17.922-28.746ZM88.236,148.044c0,7.475-7.837,12.36-14.548,9.07l-41.852-20.519c-5.984-2.934-9.777-9.017-9.777-15.681v-60.718c0-6.879,7.213-11.376,13.39-8.348l43.924,21.535c5.425,2.66,8.863,8.175,8.863,14.217v60.445Z" fill="#fff"/>
+</svg></div>
+      </div>
+      <p>Déformation des proportions</p>
+    </div>
+    <div class="dont-card">
+      <div class="dont-badge">✕ Interdit</div>
+      <div class="dont-demo" style="background:linear-gradient(to right,#ff6b6b,#ffa500);border-radius:6px;padding:8px">
+        <div style="width:100px;opacity:0.5"><svg style="max-width:100%;height:auto;display:block" id="b" data-name="Calque 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 157.477 200">
+  <path d="M139.555,30.832L83.334,3.269c-8.89-4.359-19.297-4.359-28.187,0L17.922,25.683C2.876,35.313,0,38.958,0,54.429v136.101c0,8.799,10.969,12.823,16.659,6.111l27.459-32.395,30.024,14.72c8.89,4.359,19.297,4.359,28.187,0l37.226-22.414c10.969-5.378,17.922-16.53,17.922-28.746V59.578c0-12.217-6.952-23.369-17.922-28.746ZM88.236,148.044c0,7.475-7.837,12.36-14.548,9.07l-41.852-20.519c-5.984-2.934-9.777-9.017-9.777-15.681v-60.718c0-6.879,7.213-11.376,13.39-8.348l43.924,21.535c5.425,2.66,8.863,8.175,8.863,14.217v60.445Z" fill="#fff"/>
+</svg></div>
+      </div>
+      <p>Fond imagé qui rend le logo illisible</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     06 BOUTONS
+============================================================ -->
+<div id="boutons" class="section">
+  <div class="section-header">
+    <div class="section-num">06</div>
+    <div class="section-title-block">
+      <h2>Boutons</h2>
+      <p>5 variantes · 3 tailles · Gradient réservé aux CTA primaires · Toujours border-radius full.</p>
+    </div>
+  </div>
+
+  <div class="buttons-showcase">
+    <div class="btn-demo-group">
+      <div class="btn-demo-label">Primary</div>
+      <button class="btn btn-primary">Réserve ton appel →</button>
+      <button class="btn btn-primary btn-sm">CTA small →</button>
+      <button class="btn btn-primary btn-lg">CTA large →</button>
+    </div>
+    <div class="btn-demo-group">
+      <div class="btn-demo-label">Ghost</div>
+      <button class="btn btn-ghost">En savoir plus</button>
+      <button class="btn btn-ghost btn-sm">En savoir plus</button>
+    </div>
+    <div class="btn-demo-group">
+      <div class="btn-demo-label">Secondary</div>
+      <button class="btn btn-secondary">Voir les résultats</button>
+      <button class="btn btn-secondary btn-sm">Voir les résultats</button>
+    </div>
+    <div class="btn-demo-group">
+      <div class="btn-demo-label">Dark</div>
+      <button class="btn btn-dark">Démarrer</button>
+      <button class="btn btn-icon btn-dark" title="Icon button">→</button>
+    </div>
+  </div>
+
+  <!-- Règles d'usage -->
+  <div style="background:var(--pm-100);border:1px solid var(--pm-200);border-radius:var(--r-md);padding:var(--sp-lg) var(--sp-xl);">
+    <p style="font-size:14px;color:var(--pm-700);line-height:1.7">
+      <strong>Règles d'usage :</strong> Un seul CTA primary visible par section. Le gradient n'est jamais utilisé en background de page, seulement sur les boutons et petits éléments. Toujours border-radius full (999px) sur les boutons. Pas de bouton sans icône directionnelle sur les CTA principaux.
+    </p>
+  </div>
+</div>
+
+<!-- ============================================================
+     07 PILLS & BADGES
+============================================================ -->
+<div id="pills" class="section">
+  <div class="section-header">
+    <div class="section-num">07</div>
+    <div class="section-title-block">
+      <h2>Pills & Badges</h2>
+      <p>Pills pour les tags, catégories, statuts. Badges pour les labels courts sur composants.</p>
+    </div>
+  </div>
+
+  <div class="color-section-label">Pills — 6 couleurs</div>
+  <div class="pills-grid">
+    <span class="pill pill-purple"><span class="pill-dot"></span>Email Marketing</span>
+    <span class="pill pill-blue"><span class="pill-dot"></span>Klaviyo Expert</span>
+    <span class="pill pill-green"><span class="pill-dot"></span>Certifié</span>
+    <span class="pill pill-sky"><span class="pill-dot"></span>Cold Email</span>
+    <span class="pill pill-orange"><span class="pill-dot"></span>Campagnes</span>
+    <span class="pill pill-navy"><span class="pill-dot"></span>Automation</span>
+    <span class="pill pill-purple"><span class="pill-dot"></span>+200 marques</span>
+    <span class="pill pill-green"><span class="pill-dot"></span>ROI tracké</span>
+    <span class="pill pill-blue"><span class="pill-dot"></span>A/B Testing</span>
+    <span class="pill pill-orange"><span class="pill-dot"></span>Flows & Séquences</span>
+  </div>
+
+  <div class="color-section-label" style="margin-top:var(--sp-xl)">Badges</div>
+  <div class="badges-grid">
+    <span class="badge badge-new">NEW</span>
+    <span class="badge badge-pro">PRO</span>
+    <span class="badge badge-beta">BETA</span>
+    <span class="badge badge-free">FREE</span>
+    <span class="badge badge-soon">BIENTÔT</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     08 CARDS
+============================================================ -->
+<div id="cards" class="section">
+  <div class="section-header">
+    <div class="section-num">08</div>
+    <div class="section-title-block">
+      <h2>Cards</h2>
+      <p>5 variantes selon le contexte. Radius xl (32px) systématique. Hover avec léger lift + shadow violet.</p>
+    </div>
+  </div>
+
+  <div class="cards-grid">
+    <!-- White -->
+    <div class="card card-white">
+      <div class="card-tag">✦ SERVICE</div>
+      <h3>Stratégie 360 Email</h3>
+      <p>Audit complet, segmentation avancée et mise en place des flows clés pour maximiser ton chiffre d'affaires email.</p>
+      <button class="btn btn-ghost btn-sm">Découvrir →</button>
+    </div>
+
+    <!-- Elevated -->
+    <div class="card card-elevated">
+      <div class="card-tag">📊 RÉSULTATS</div>
+      <div class="card-stat">+47%</div>
+      <div class="card-stat-label">de revenus email en 90 jours</div>
+      <p style="margin-top:12px">Moyenne observée sur nos clients actifs en retainer depuis plus de 3 mois.</p>
+    </div>
+
+    <!-- Purple -->
+    <div class="card card-purple">
+      <div class="card-tag">⚡ AUTOMATION</div>
+      <h3>Flows Klaviyo sur-mesure</h3>
+      <p>Welcome series, abandoned cart, post-purchase, win-back. Chaque flow est conçu pour convertir sans paraître automatisé.</p>
+      <button class="btn btn-primary btn-sm">En savoir plus →</button>
+    </div>
+
+    <!-- Gradient -->
+    <div class="card card-gradient">
+      <div class="card-tag">🎯 PERFORMANCE</div>
+      <div class="card-stat">+200</div>
+      <div class="card-stat-label">marques accompagnées</div>
+      <p style="margin-top:12px">De la startup D2C à la marque établie, on a boosté les revenus email de centaines de clients.</p>
+    </div>
+
+    <!-- Dark -->
+    <div class="card card-dark">
+      <div class="card-tag">🏆 CERTIFICATION</div>
+      <h3>Certifié Klaviyo Partner</h3>
+      <p>Accréditation officielle Klaviyo. On maîtrise la plateforme de A à Z pour tirer le maximum de chaque compte.</p>
+      <button class="btn btn-primary btn-sm" style="margin-top:4px">Voir nos certifs →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     09 FONDS
+============================================================ -->
+<div id="backgrounds" class="section">
+  <div class="section-header">
+    <div class="section-num">09</div>
+    <div class="section-title-block">
+      <h2>Fonds autorisés</h2>
+      <p>Alternance blanc / gris clair / violet clair pour structurer les pages. Gradient hero uniquement sur sections d'entrée.</p>
+    </div>
+  </div>
+
+  <div class="bg-variants">
+    <div class="bg-variant-demo bg-white">
+      <div class="bg-label">White</div>
+      <div class="bg-hex">#FFFFFF · Fond principal</div>
+    </div>
+    <div class="bg-variant-demo bg-off-white">
+      <div class="bg-label">Off-White</div>
+      <div class="bg-hex">#FAFAFA · Alternance légère</div>
+    </div>
+    <div class="bg-variant-demo bg-grey">
+      <div class="bg-label">Grey 100</div>
+      <div class="bg-hex">#F5F5F7 · Sections, composants</div>
+    </div>
+    <div class="bg-variant-demo bg-purple-light">
+      <div class="bg-label">Purple 100</div>
+      <div class="bg-hex">#F8F4FF · Sections accent</div>
+    </div>
+    <div class="bg-variant-demo bg-gradient-hero">
+      <div class="bg-label">Gradient Hero</div>
+      <div class="bg-hex">100 → 200 → 300 · Sections d'entrée</div>
+    </div>
+    <div class="bg-variant-demo" style="background:var(--navy)">
+      <div class="bg-label" style="color:rgba(255,255,255,0.5)">Navy 800</div>
+      <div class="bg-hex" style="color:rgba(255,255,255,0.3)">#0E0227 · Footer, sections dark</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     10 PICTOGRAMMES
+============================================================ -->
+<div id="pictos" class="section">
+  <div class="section-header">
+    <div class="section-num">10</div>
+    <div class="section-title-block">
+      <h2>Pictogrammes</h2>
+      <p>Angles arrondis, formes pleines, construction sur grille multiples de 25. Couleur violet 400 par défaut.</p>
+    </div>
+  </div>
+
+  <div class="pictos-grid">
+    <div class="picto-item">
+      <div class="picto-icon"><svg style="width:48px;height:48px;display:block" id="a" data-name="Calque 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <path d="M500,.2c55.03,0,99.8,44.77,99.8,99.8v400c0,55.03-44.77,99.8-99.8,99.8H100C44.97,599.8.2,555.03.2,500V100C.2,44.97,44.97.2,100,.2h400M500,0H100C44.771,0,0,44.771,0,100v400c0,55.228,44.771,100,100,100h400c55.228,0,100-44.771,100-100V100c0-55.228-44.771-100-100-100h0Z"/>
+  <path d="M499.997,0H100.003C44.773,0,0,44.773,0,100.003v318.308l193.066-128.711c4.957-3.306,11.559-2.652,15.772,1.562l91.161,91.161,169.822-169.822h-119.822c-6.903,0-12.5-5.597-12.5-12.5s5.597-12.5,12.5-12.5h150c.06,0,.118.008.177.009.351.005.701.019,1.051.053.205.02.404.058.606.087.201.03.404.053.604.092.22.043.433.104.649.158.18.046.36.085.538.138.208.063.409.141.612.214.182.065.365.125.544.199.187.078.367.169.549.255.188.089.377.172.561.27.172.092.335.197.502.297.183.11.369.213.548.333.18.12.349.254.522.384.154.115.311.222.461.345.302.248.591.51.868.784.015.015.032.027.047.042.015.015.028.032.043.047.274.277.536.566.784.867.125.152.233.311.35.467.127.171.26.337.378.515.123.183.229.373.341.561.097.162.199.321.288.488.102.191.189.388.281.583.082.175.169.346.244.525.079.191.143.385.212.579.069.191.142.38.201.576.059.195.102.392.151.589.05.199.106.394.146.597.046.229.073.461.106.692.024.173.057.343.075.518.041.413.063.827.062,1.241v149.995c0,6.903-5.597,12.5-12.5,12.5s-12.5-5.597-12.5-12.5v-119.822l-178.661,178.661c-4.881,4.881-12.796,4.881-17.678,0l-92.754-92.754L0,448.356v51.641c0,55.23,44.773,100.003,100.003,100.003h399.995c55.23,0,100.003-44.773,100.003-100.003V100.003c0-55.23-44.773-100.003-100.003-100.003Z" fill="#9a69f9"/>
+</svg></div>
+      <div class="picto-label">Boost du CA</div>
+    </div>
+    <div class="picto-item">
+      <div class="picto-icon"><svg style="width:48px;height:48px;display:block" id="a" data-name="Calque 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <path d="M212.657,304.854c26.515,13.257,58.171,13.255,84.686,0l210.565-105.283c-9.432-45.43-49.683-79.571-97.91-79.571H100c-48.227,0-88.477,34.14-97.908,79.57l210.565,105.283Z" fill="#9a69f9"/>
+  <path d="M375,420c0-33.389,13.002-64.779,36.612-88.388,23.609-23.609,55-36.612,88.388-36.612,3.356,0,6.69.138,10,.398v-68.922l-201.478,100.739c-16.757,8.378-35.14,12.567-53.522,12.567s-36.766-4.189-53.522-12.567L0,226.476v148.522c0,55.23,44.773,100.003,100.003,100.003h287.686c-8.297-16.906-12.689-35.615-12.689-55Z" fill="#9a69f9"/>
+  <path d="M500,320h0c-55.228,0-100,44.771-100,100h0c0,55.229,44.771,100,100,100h0c55.228,0,100-44.771,100-100h0c0-55.229-44.771-100-100-100ZM512.5,420c0,4.54-2.461,8.723-6.43,10.927l-45,25c-1.923,1.068-4.005,1.575-6.059,1.575-4.393,0-8.654-2.319-10.938-6.432-3.353-6.034-1.179-13.645,4.856-16.997l38.57-21.429v-47.645c0-6.903,5.597-12.5,12.5-12.5s12.5,5.597,12.5,12.5v55Z" fill="#9a69f9"/>
+</svg></div>
+      <div class="picto-label">Emails uniques &amp; performants</div>
+    </div>
+    <div class="picto-item">
+      <div class="picto-icon"><svg style="width:48px;height:48px;display:block" id="a" data-name="Calque 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <path d="M468.518,240.862c-44.811-18.29-104.657-28.362-168.518-28.362-28.348,0-55.901,1.989-81.703,5.797-3.807,25.802-5.797,53.355-5.797,81.703,0,63.86,10.072,123.707,28.362,168.518,16.597,40.662,38.151,63.982,59.138,63.982s42.541-23.32,59.138-63.982c7.39-18.106,13.437-38.669,18.022-60.958-24.638,3.248-50.596,4.94-77.159,4.94-3.3,0-6.604-.03-9.905-.082l8.743,8.743c4.882,4.882,4.882,12.796,0,17.678-2.44,2.44-5.64,3.661-8.839,3.661s-6.398-1.221-8.839-3.661l-32.05-32.05c-2.344-2.345-3.661-5.523-3.661-8.839s1.317-6.495,3.661-8.839l32.05-32.049c4.882-4.881,12.796-4.881,17.678,0,4.882,4.882,4.882,12.796,0,17.678l-12.582,12.581c4.578.106,9.161.178,13.743.178,28.348,0,55.901-1.989,81.703-5.797,3.807-25.802,5.797-53.355,5.797-81.703,0-13.13-.437-26.307-1.298-39.164-.462-6.889,4.748-12.847,11.636-13.308,6.876-.476,12.847,4.747,13.308,11.636.898,13.412,1.354,27.151,1.354,40.836,0,26.563-1.692,52.521-4.94,77.159,22.289-4.585,42.852-10.631,60.958-18.022,40.662-16.597,63.982-38.151,63.982-59.138s-23.32-42.541-63.982-59.138Z" fill="#9a69f9"/>
+  <path d="M499.998,0H100.003C44.773,0,0,44.773,0,100.003v399.995c0,55.23,44.773,100.003,100.003,100.003h399.995c55.23,0,100.002-44.773,100.002-100.003V100.003c0-55.23-44.773-100.003-100.002-100.003ZM477.965,382.284c-21.955,8.961-47.187,16.064-74.55,21.13-5.066,27.364-12.17,52.595-21.13,74.55-20.935,51.289-50.157,79.535-82.284,79.535s-61.35-28.246-82.284-79.535c-19.484-47.739-30.216-110.941-30.216-177.965,0-26.563,1.692-52.521,4.94-77.159-22.289,4.585-42.852,10.631-60.958,18.022-40.662,16.597-63.982,38.151-63.982,59.138,0,24.044,30.451,48.563,81.458,65.591,6.548,2.186,10.085,9.266,7.898,15.814-2.185,6.55-9.266,10.086-15.814,7.898-29.381-9.808-52.829-21.982-69.694-36.187-18.872-15.894-28.848-34.262-28.848-53.117,0-32.127,28.246-61.35,79.535-82.284,21.955-8.961,47.187-16.064,74.55-21.13,5.066-27.364,12.17-52.595,21.13-74.55,20.935-51.289,50.157-79.535,82.284-79.535,32.909,0,62.588,29.674,83.45,82.436l5.562-11.473c3.012-6.213,10.489-8.806,16.701-5.795,6.212,3.012,8.807,10.489,5.795,16.701l-19.772,40.785c-2.16,4.455-6.617,7.05-11.257,7.05-1.83,0-3.688-.403-5.444-1.255l-40.785-19.771c-6.212-3.012-8.807-10.488-5.795-16.701,3.013-6.213,10.489-8.807,16.701-5.795l15.906,7.711c-16.607-43.023-39.138-68.893-61.062-68.893-20.986,0-42.541,23.32-59.138,63.982-7.39,18.106-13.437,38.669-18.022,60.958,24.638-3.248,50.596-4.94,77.159-4.94,67.023,0,130.226,10.731,177.965,30.216,51.289,20.935,79.535,50.157,79.535,82.284s-28.246,61.35-79.535,82.284Z" fill="#9a69f9"/>
+</svg></div>
+      <div class="picto-label">Stratégie 360 sur mesure</div>
+    </div>
+    <div class="picto-item">
+      <div class="picto-icon"><svg style="width:48px;height:48px;display:block" id="a" data-name="Calque 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <path d="M600,300c0-44.1-24-83.7-61.2-104.4.6-5.1,1.2-10.5,1.2-15.6,0-71.4-64.2-128.7-135.6-118.8C383.7,24.3,344.1,0,300,0s-83.7,24-104.4,61.2c-71.4-9.6-135.6,47.7-135.6,118.8,0,5.1.3,10.5,1.2,15.6C24.3,216.3,0,255.9,0,300s24,83.7,61.2,104.4c-.6,5.1-1.2,10.5-1.2,15.6,0,71.4,64.2,128.7,135.6,118.8,20.7,36.9,60.3,61.2,104.4,61.2s83.7-24,104.4-61.2c71.4,9.6,135.6-47.7,135.6-118.8,0-5.1-.3-10.5-1.2-15.6,36.9-20.7,61.2-60.3,61.2-104.4ZM300,492.5c-106.145,0-192.5-86.355-192.5-192.5s86.355-192.5,192.5-192.5,192.5,86.355,192.5,192.5-86.355,192.5-192.5,192.5Z" fill="#9a69f9"/>
+  <path d="M300,132.5c-92.359,0-167.5,75.141-167.5,167.5s75.141,167.5,167.5,167.5,167.5-75.141,167.5-167.5-75.141-167.5-167.5-167.5ZM403.792,253.886l-114.765,113.557c-2.388,2.361-5.564,3.614-8.795,3.614-1.621,0-3.256-.315-4.812-.964-2.197-.918-4.033-2.416-5.359-4.273l-63.9-63.9c-4.882-4.882-4.882-12.796,0-17.678s12.797-4.881,17.678,0l56.564,56.564,105.805-104.691c4.906-4.855,12.819-4.814,17.678.094,4.855,4.907,4.813,12.822-.094,17.678Z" fill="#9a69f9"/>
+</svg></div>
+      <div class="picto-label">Certifié Klaviyo</div>
+    </div>
+    <div class="picto-item">
+      <div class="picto-icon"><svg style="width:48px;height:48px;display:block" id="a" data-name="Calque 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <g>
+    <path d="M433.404,307.89l34.47-34.47-70.646-70.647c-4.882-4.882-4.882-12.796,0-17.678,4.882-4.881,12.796-4.882,17.678,0l70.646,70.647,53.033-53.033-70.647-70.646c-4.882-4.882-4.882-12.796,0-17.678s12.797-4.881,17.678,0l70.647,70.646,8.839-8.839c4.705-4.704,7.296-10.96,7.296-17.614s-2.591-12.909-7.296-17.613l-106.066-106.066c-4.704-4.705-10.96-7.296-17.613-7.296s-12.91,2.591-17.614,7.296l-131.698,131.698,141.294,141.294Z" fill="#9a69f9"/>
+    <path d="M202.772,397.228l70.647,70.646,36.707-36.707-141.294-141.294L34.898,423.808c-4.705,4.704-7.296,10.96-7.296,17.614s2.591,12.909,7.296,17.613l106.066,106.066c4.704,4.705,10.96,7.296,17.613,7.296s12.91-2.591,17.614-7.296l8.839-8.839-70.646-70.647c-4.882-4.882-4.882-12.796,0-17.678,4.882-4.881,12.796-4.882,17.678,0l70.646,70.647,53.033-53.033-70.647-70.646c-4.882-4.882-4.882-12.796,0-17.678s12.797-4.881,17.678,0Z" fill="#9a69f9"/>
+  </g>
+  <g>
+    <path d="M508.787,416.655L148.513,56.381c-24.824-24.824-65.071-24.824-89.895,0h0c-24.823,24.824-24.823,65.071,0,89.895l360.273,360.273,89.895-89.894Z" fill="#9a69f9"/>
+    <path d="M569.958,547.619l-30.152-90.455c-2.854-8.56-7.511-16.391-13.62-23.006l-89.791,89.79c6.615,6.109,14.446,10.767,23.007,13.62l90.455,30.152c12.423,4.141,24.242-7.678,20.101-20.101Z" fill="#9a69f9"/>
+  </g>
+</svg></div>
+      <div class="picto-label">Copywriting + Design réunis</div>
+    </div>
+    <div class="picto-item">
+      <div class="picto-icon"><svg style="width:48px;height:48px;display:block" id="a" data-name="Calque 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <path d="M408.29,104.37c1.02-.56,2.06-1.09,3.11-1.59-1.05.5-2.09,1.04-3.11,1.59Z" fill="#9a69f9"/>
+  <path d="M154.71,250.29c9.17,0,17.97-1.59,26.14-4.51-12.45-21.04-19.09-45.11-19.09-70.19,0-27,7.69-52.82,22.04-74.95-8.98-3.64-18.8-5.64-29.09-5.64-42.89,0-77.65,34.76-77.65,77.65s34.76,77.64,77.65,77.64Z" fill="#9a69f9"/>
+  <path d="M419.15,245.78c1.6.57,3.23,1.09,4.88,1.56.55.16,1.1.31,1.65.45.74.19,1.48.38,2.23.54.57.14,1.15.26,1.73.38.52.11,1.04.21,1.56.3,1.31.24,2.62.45,3.94.62.51.07,1.02.13,1.54.18.33.04.66.08.99.11.54.05,1.08.1,1.63.14.72.06,1.44.1,2.16.14.61.03,1.22.05,1.83.06.66.02,1.33.03,2,.03,42.89,0,77.65-34.76,77.65-77.64s-34.76-77.65-77.65-77.65c-1.29,0-2.57.03-3.84.09-1.9.1-3.79.26-5.66.49-.62.07-1.24.16-1.86.25-.56.08-1.12.17-1.68.26-.08.01-.17.03-.26.05-.5.08-1.01.18-1.51.28-.11.01-.22.03-.34.06-.5.1-1,.2-1.49.32-.1.01-.21.03-.32.07-.57.12-1.13.25-1.69.39-.5.12-1,.25-1.49.38-.47.12-.93.25-1.39.39-.35.09-.7.2-1.05.31-.45.13-.9.27-1.34.42-.03.01-.05.01-.07.02-.5.16-1,.33-1.49.5-.13.05-.26.09-.38.14-.52.18-1.03.36-1.54.56-.53.2-1.06.41-1.59.62-.03.01-.07.03-.1.04,14.35,22.13,22.04,47.95,22.04,74.95,0,25.08-6.64,49.15-19.09,70.19Z" fill="#9a69f9"/>
+  <path d="M174.94,302.11c14.77-6.25,30.09-10.66,45.78-13.24-6.53-4.59-12.71-9.77-18.47-15.53-.29-.29-.58-.58-.86-.88.41.07.81.15,1.21.24-.4-.09-.81-.17-1.22-.25-.42-.09-.84-.17-1.26-.25-.84-.17-1.68-.32-2.53-.47-.68-.12-1.36-.23-2.05-.34-1.1-.17-2.2-.34-3.3-.48-.73-.1-1.46-.19-2.19-.27-.11-.02-.22-.03-.33-.04-.72-.09-1.439-.16-2.17-.23-.21-.03-.42-.05-.63-.06-.74-.07-1.48-.14-2.23-.19-1.83-.15-3.67-.25-5.52-.32-.79-.03-1.59-.05-2.39-.06-.89-.02-1.771-.03-2.66-.03h-38.83c-37.52,0-71.49,15.21-96.08,39.8C14.62,334.1-.59,368.06-.59,405.59c0,10.72,8.69,19.41,19.41,19.41h42.61c1.69-5.08,3.58-10.1,5.68-15.06,10.21-24.14,24.82-45.81,43.42-64.41,18.6-18.6,40.27-33.21,64.41-43.42Z" fill="#9a69f9"/>
+  <path d="M560.79,309.51c-24.59-24.59-58.56-39.8-96.08-39.8h-38.83c-.89,0-1.78.01-2.66.03-.8.01-1.6.03-2.39.06-1.85.07-3.69.17-5.52.32-.75.05-1.49.12-2.23.19-.21.01-.42.03-.63.06-.72.07-1.45.14-2.17.23-.11.01-.22.02-.33.04-.73.08-1.46.17-2.19.27-1.1.14-2.21.31-3.3.48-.69.11-1.37.22-2.05.34-.85.15-1.69.3-2.53.47-.42.08-.84.16-1.26.25-.41.08-.82.16-1.22.25.4-.09.8-.17,1.21-.24-.28.3-.57.59-.86.88-5.76,5.76-11.94,10.94-18.47,15.53,15.689,2.58,31.01,6.99,45.78,13.24,24.14,10.21,45.81,24.82,64.41,43.42,18.6,18.6,33.21,40.27,43.42,64.41,2.1,4.96,3.99,9.98,5.68,15.06h42.61c10.72,0,19.41-8.69,19.41-19.41,0-37.53-15.21-71.49-39.8-96.08Z" fill="#9a69f9"/>
+  <path d="M274.31,313.82h-20.49c-74.13,0-137.49,46.09-162.99,111.18-2.48,6.3-4.59,12.78-6.32,19.41-3.71,14.18-5.69,29.07-5.69,44.41v21.18c0,13.81,11.2,25,25,25h392.36c13.8,0,25-11.19,25-25v-21.18c0-15.34-1.98-30.23-5.69-44.41-1.73-6.63-3.84-13.11-6.32-19.41-25.5-65.09-88.86-111.18-162.99-111.18h-20.49" fill="#9a69f9"/>
+  <path d="M216.17,247.71c3.83,4.46,8.02,8.61,12.52,12.41,11.15,9.42,24.2,16.67,38.48,21.11,10.37,3.22,21.4,4.95,32.83,4.95s22.46-1.73,32.83-4.95c14.28-4.44,27.33-11.69,38.48-21.11,4.5-3.8,8.69-7.95,12.52-12.41,4.23-4.9,8.02-10.18,11.34-15.77,9.8-16.51,15.42-35.77,15.42-56.35,0-22.19-6.53-42.85-17.78-60.16-3.54-5.45-7.54-10.56-11.96-15.29-20.18-21.62-48.93-35.14-80.85-35.14s-60.67,13.52-80.85,35.14c-4.42,4.73-8.42,9.84-11.96,15.29-11.25,17.31-17.78,37.97-17.78,60.16,0,20.58,5.62,39.84,15.42,56.35,3.32,5.59,7.11,10.87,11.34,15.77Z" fill="#9a69f9"/>
+</svg></div>
+      <div class="picto-label">+200 marques accompagnées</div>
+    </div>
+  </div>
+
+  <div class="picto-rule">
+    <strong>Règle :</strong> Formes pleines avec bords arrondis uniquement. Si tu utilises une banque externe (ex: Phosphor, Lucide), sélectionner impérativement la variante "Fill" ou "Bold" avec coins arrondis. Couleur violet 400 (#9A69F9) par défaut, blanc sur fond violet, navy sur fond clair.
+  </div>
+</div>
+
+<!-- ============================================================
+     11 MOTION
+============================================================ -->
+<div id="motion" class="section">
+  <div class="section-header">
+    <div class="section-num">11</div>
+    <div class="section-title-block">
+      <h2>Motion</h2>
+      <p>Transitions fluides et légères. Jamais d'animations distrayantes. L'animation sert la lisibilité, pas l'effet.</p>
+    </div>
+  </div>
+
+  <div class="motion-grid">
+    <div class="motion-card">
+      <h4>Hover éléments</h4>
+      <div class="motion-value">0.2s ease</div>
+      <p>Boutons, cards, liens nav. Transition rapide et responsive.</p>
+    </div>
+    <div class="motion-card">
+      <h4>Lift card</h4>
+      <div class="motion-value">translateY(-3px) 0.25s</div>
+      <p>Sur hover de card. Accompagné d'un box-shadow violet subtle.</p>
+    </div>
+    <div class="motion-card">
+      <h4>Arrow CTA</h4>
+      <div class="motion-value">translateX(4px) 0.2s</div>
+      <p>Flèche → glisse vers la droite au hover du bouton.</p>
+    </div>
+    <div class="motion-card">
+      <h4>Nav blur</h4>
+      <div class="motion-value">backdrop-filter: blur(16px)</div>
+      <p>Navigation sticky avec effet verre dépoli sur scroll.</p>
+    </div>
+    <div class="motion-card">
+      <h4>Page entrance</h4>
+      <div class="motion-value">fadeInUp 0.4s stagger</div>
+      <p>Sections apparaissent en glissant vers le haut, avec délai progressif.</p>
+    </div>
+    <div class="motion-card">
+      <h4>Forbidden</h4>
+      <div class="motion-value" style="color:#E53935">spin, bounce, flash</div>
+      <p>Aucune animation rotative, rebondissante ou clignotante. Premium = sobre.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     12 COPY & TON
+============================================================ -->
+<div id="copy" class="section">
+  <div class="section-header">
+    <div class="section-num">12</div>
+    <div class="section-title-block">
+      <h2>Copy & Ton de voix</h2>
+      <p>Tutoiement. Direct. Chiffres avancés. Pas de jargon inutile. La marque parle comme un expert accessible.</p>
+    </div>
+  </div>
+
+  <div class="copy-grid">
+    <div class="copy-col-do">
+      <div class="copy-col-header">✓ DO — Ce qu'on dit</div>
+      <div class="copy-item"><span class="copy-icon">✅</span>On booste ton chiffre d'affaires email. Pas d'approche générique.</div>
+      <div class="copy-item"><span class="copy-icon">✅</span>+47% de revenus email en moyenne sur 90 jours.</div>
+      <div class="copy-item"><span class="copy-icon">✅</span>Certifiés Klaviyo. On connaît la plateforme mieux que quiconque.</div>
+      <div class="copy-item"><span class="copy-icon">✅</span>Réserve ton appel — on regarde ton compte ensemble.</div>
+      <div class="copy-item"><span class="copy-icon">✅</span>Phrases courtes. Verbes d'action. Bénéfices concrets.</div>
+      <div class="copy-item"><span class="copy-icon">✅</span>Tutoiement naturel, jamais forcé.</div>
+    </div>
+    <div class="copy-col-dont">
+      <div class="copy-col-header">✕ DON'T — Ce qu'on évite</div>
+      <div class="copy-item"><span class="copy-icon">❌</span>"Nous sommes fiers de vous accompagner dans votre transformation digitale."</div>
+      <div class="copy-item"><span class="copy-icon">❌</span>Jargon sans explication : "solution omnicanale B2C-first"</div>
+      <div class="copy-item"><span class="copy-icon">❌</span>Promesses vagues : "des résultats incroyables" sans chiffre.</div>
+      <div class="copy-item"><span class="copy-icon">❌</span>Vouvoiement en contexte client direct.</div>
+      <div class="copy-item"><span class="copy-icon">❌</span>Paragraphes de +4 lignes sans break.</div>
+      <div class="copy-item"><span class="copy-icon">❌</span>Trop d'émojis — max 1 par phrase, max 2 par section.</div>
+    </div>
+  </div>
+
+  <div class="color-section-label">CTA standards Purple Mail</div>
+  <div class="cta-examples">
+    <button class="btn btn-primary">Réserve ton appel →</button>
+    <button class="btn btn-primary">Boostez votre email →</button>
+    <button class="btn btn-ghost">Voir nos résultats</button>
+    <button class="btn btn-secondary">Découvrir l'offre</button>
+    <button class="btn btn-primary btn-sm">Audit gratuit →</button>
+    <button class="btn btn-dark">Parler à l'équipe</button>
+    <button class="btn btn-ghost">Voir les cas clients →</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer class="footer">
+  <div class="footer-brand">
+<svg style="width:36px;height:40px;display:block" id="b" data-name="Calque 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 157.477 200">
+  <path d="M139.555,30.832L83.334,3.269c-8.89-4.359-19.297-4.359-28.187,0L17.922,25.683C2.876,35.313,0,38.958,0,54.429v136.101c0,8.799,10.969,12.823,16.659,6.111l27.459-32.395,30.024,14.72c8.89,4.359,19.297,4.359,28.187,0l37.226-22.414c10.969-5.378,17.922-16.53,17.922-28.746V59.578c0-12.217-6.952-23.369-17.922-28.746ZM88.236,148.044c0,7.475-7.837,12.36-14.548,9.07l-41.852-20.519c-5.984-2.934-9.777-9.017-9.777-15.681v-60.718c0-6.879,7.213-11.376,13.39-8.348l43.924,21.535c5.425,2.66,8.863,8.175,8.863,14.217v60.445Z" fill="#fff"/>
+</svg>
+    <div class="footer-brand-text">
+      <h3>Purple Mail</h3>
+      <p>Email Marketing Agency · Paris</p>
+    </div>
+  </div>
+  <div class="footer-meta">
+    <p>Design System v1.0 · Avril 2025</p>
+    <p>Charte graphique par DMLP TACOM</p>
+    <p>Adapté en Design System HTML par <a href="https://agenceooo.com">Out of Office</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
